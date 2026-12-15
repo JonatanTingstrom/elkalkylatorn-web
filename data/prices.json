@@ -1,31 +1,231 @@
 {
   "date": "2026-12-15",
-  "generated_at": "2026-12-15T06:08:33Z",
+  "generated_at": "2026-12-15T20:18:12Z",
   "source": "elprisetjustnu.se",
   "zones": {
     "SE1": {
       "avg_spot_ore": 71,
       "min_spot_ore": 44,
       "max_spot_ore": 122,
-      "hours": 96
+      "annual_avg_spot_ore": 41,
+      "monthly": [
+        {
+          "month": "2026-01",
+          "avg_spot_ore": 112
+        },
+        {
+          "month": "2026-02",
+          "avg_spot_ore": 81
+        },
+        {
+          "month": "2026-03",
+          "avg_spot_ore": 30
+        },
+        {
+          "month": "2026-04",
+          "avg_spot_ore": 30
+        },
+        {
+          "month": "2026-05",
+          "avg_spot_ore": 39
+        },
+        {
+          "month": "2026-06",
+          "avg_spot_ore": 40
+        },
+        {
+          "month": "2026-07",
+          "avg_spot_ore": 10
+        },
+        {
+          "month": "2026-08",
+          "avg_spot_ore": 36
+        },
+        {
+          "month": "2026-09",
+          "avg_spot_ore": 38
+        },
+        {
+          "month": "2026-10",
+          "avg_spot_ore": 6
+        },
+        {
+          "month": "2026-11",
+          "avg_spot_ore": 42
+        },
+        {
+          "month": "2026-12",
+          "avg_spot_ore": 13
+        }
+      ]
     },
     "SE2": {
       "avg_spot_ore": 81,
       "min_spot_ore": 49,
       "max_spot_ore": 144,
-      "hours": 96
+      "annual_avg_spot_ore": 43,
+      "monthly": [
+        {
+          "month": "2026-01",
+          "avg_spot_ore": 117
+        },
+        {
+          "month": "2026-02",
+          "avg_spot_ore": 79
+        },
+        {
+          "month": "2026-03",
+          "avg_spot_ore": 29
+        },
+        {
+          "month": "2026-04",
+          "avg_spot_ore": 29
+        },
+        {
+          "month": "2026-05",
+          "avg_spot_ore": 43
+        },
+        {
+          "month": "2026-06",
+          "avg_spot_ore": 40
+        },
+        {
+          "month": "2026-07",
+          "avg_spot_ore": 10
+        },
+        {
+          "month": "2026-08",
+          "avg_spot_ore": 45
+        },
+        {
+          "month": "2026-09",
+          "avg_spot_ore": 40
+        },
+        {
+          "month": "2026-10",
+          "avg_spot_ore": 10
+        },
+        {
+          "month": "2026-11",
+          "avg_spot_ore": 40
+        },
+        {
+          "month": "2026-12",
+          "avg_spot_ore": 13
+        }
+      ]
     },
     "SE3": {
       "avg_spot_ore": 149,
       "min_spot_ore": 107,
       "max_spot_ore": 218,
-      "hours": 96
+      "annual_avg_spot_ore": 79,
+      "monthly": [
+        {
+          "month": "2026-01",
+          "avg_spot_ore": 120
+        },
+        {
+          "month": "2026-02",
+          "avg_spot_ore": 99
+        },
+        {
+          "month": "2026-03",
+          "avg_spot_ore": 53
+        },
+        {
+          "month": "2026-04",
+          "avg_spot_ore": 43
+        },
+        {
+          "month": "2026-05",
+          "avg_spot_ore": 73
+        },
+        {
+          "month": "2026-06",
+          "avg_spot_ore": 80
+        },
+        {
+          "month": "2026-07",
+          "avg_spot_ore": 44
+        },
+        {
+          "month": "2026-08",
+          "avg_spot_ore": 66
+        },
+        {
+          "month": "2026-09",
+          "avg_spot_ore": 86
+        },
+        {
+          "month": "2026-10",
+          "avg_spot_ore": 30
+        },
+        {
+          "month": "2026-11",
+          "avg_spot_ore": 145
+        },
+        {
+          "month": "2026-12",
+          "avg_spot_ore": 176
+        }
+      ]
     },
     "SE4": {
       "avg_spot_ore": 190,
       "min_spot_ore": 145,
       "max_spot_ore": 229,
-      "hours": 96
+      "annual_avg_spot_ore": 110,
+      "monthly": [
+        {
+          "month": "2026-01",
+          "avg_spot_ore": 122
+        },
+        {
+          "month": "2026-02",
+          "avg_spot_ore": 105
+        },
+        {
+          "month": "2026-03",
+          "avg_spot_ore": 73
+        },
+        {
+          "month": "2026-04",
+          "avg_spot_ore": 46
+        },
+        {
+          "month": "2026-05",
+          "avg_spot_ore": 99
+        },
+        {
+          "month": "2026-06",
+          "avg_spot_ore": 102
+        },
+        {
+          "month": "2026-07",
+          "avg_spot_ore": 73
+        },
+        {
+          "month": "2026-08",
+          "avg_spot_ore": 77
+        },
+        {
+          "month": "2026-09",
+          "avg_spot_ore": 126
+        },
+        {
+          "month": "2026-10",
+          "avg_spot_ore": 100
+        },
+        {
+          "month": "2026-11",
+          "avg_spot_ore": 226
+        },
+        {
+          "month": "2026-12",
+          "avg_spot_ore": 294
+        }
+      ]
     }
   }
 }

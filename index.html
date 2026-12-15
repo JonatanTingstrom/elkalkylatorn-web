@@ -354,16 +354,20 @@
         <section class="card" aria-label="Elkostnadskalkylator">
             <div class="zone-bar">
                 <div>
-                    <span style="font-size: 0.85rem; font-weight: 600; display:block; margin-bottom:4px;">Välj elområde (dagens snittpris inkl. elnät, skatt &amp; moms):</span>
+                    <span style="font-size: 0.85rem; font-weight: 600; display:block; margin-bottom:4px;">Välj elområde &amp; prisunderlag (inkl. ~95 öre nät, skatt &amp; moms):</span>
                     <div class="zone-buttons" role="group" aria-label="Elområde">
                         <button type="button" class="zone-btn" onclick="selectZone('SE1', this)">SE1 (Luleå)</button>
                         <button type="button" class="zone-btn" onclick="selectZone('SE2', this)">SE2 (Sundsvall)</button>
                         <button type="button" class="zone-btn active" onclick="selectZone('SE3', this)">SE3 (Stockholm)</button>
                         <button type="button" class="zone-btn" onclick="selectZone('SE4', this)">SE4 (Malmö)</button>
                     </div>
+                    <div class="zone-buttons" role="group" aria-label="Prisunderlag" style="margin-top: 8px;">
+                        <button type="button" class="zone-btn active" onclick="selectPriceMode('annual', this)">📊 12-mån snitt (bäst för årskostnad)</button>
+                        <button type="button" class="zone-btn" onclick="selectPriceMode('today', this)">⚡ Dagens spotpris</button>
+                    </div>
                 </div>
                 <div class="spot-status" id="spot-status">
-                    Laddar dagens elpris...
+                    Laddar elpris...
                 </div>
             </div>
 
@@ -572,6 +576,7 @@
     const EXTRA_COSTS_ORE = 95;
     const FALLBACK_TOTAL_PRICES = { SE1: 125, SE2: 125, SE3: 165, SE4: 195 };
     let currentZone = 'SE3';
+    let priceMode = 'annual';
     let cachedStaticPrices = null;
     let savedDevices = JSON.parse(localStorage.getItem('elkalkylatorn_devices') || '[]');
 
@@ -597,30 +602,46 @@
 
     async function selectZone(zone, btn) {
         currentZone = zone;
-        document.querySelectorAll('.zone-btn').forEach(b => b.classList.remove('active'));
+        btn.parentElement.querySelectorAll('.zone-btn').forEach(b => b.classList.remove('active'));
         if (btn) btn.classList.add('active');
         await loadSpotPrice(zone);
     }
 
+    async function selectPriceMode(mode, btn) {
+        priceMode = mode;
+        btn.parentElement.querySelectorAll('.zone-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        await loadSpotPrice(currentZone);
+    }
+
     async function loadSpotPrice(zone) {
         const statusEl = document.getElementById('spot-status');
-        statusEl.innerText = 'Hämtar dagens pris för ' + zone + '...';
+        statusEl.innerText = 'Hämtar elpris för ' + zone + '...';
 
         const todayStr = new Date().toISOString().slice(0, 10);
 
-        // 1. Försök läsa statisk data genererad av Python-backend (data/prices.json)
+        // 1. Läs statisk data genererad av Python-backend (data/prices.json)
         try {
             if (!cachedStaticPrices) {
                 const res = await fetch('data/prices.json', { cache: 'no-cache' });
                 if (res.ok) cachedStaticPrices = await res.json();
             }
-            if (cachedStaticPrices && cachedStaticPrices.date === todayStr && cachedStaticPrices.zones && cachedStaticPrices.zones[zone]) {
+            if (cachedStaticPrices && cachedStaticPrices.zones && cachedStaticPrices.zones[zone]) {
                 const z = cachedStaticPrices.zones[zone];
-                const totalOre = z.avg_spot_ore + EXTRA_COSTS_ORE;
-                document.getElementById('price').value = totalOre;
-                statusEl.innerHTML = `Dagens snittspot (${zone}): <strong>${z.avg_spot_ore} öre</strong> (+ ~${EXTRA_COSTS_ORE} öre nät/skatt)`;
-                calculate();
-                return;
+                if (priceMode === 'annual' && typeof z.annual_avg_spot_ore === 'number') {
+                    const totalOre = z.annual_avg_spot_ore + EXTRA_COSTS_ORE;
+                    document.getElementById('price').value = totalOre;
+                    statusEl.innerHTML = `12-mån snittspot (${zone}): <strong>${z.annual_avg_spot_ore} öre</strong><br><span style="font-size:0.78rem;">Idag: ${z.avg_spot_ore} öre · + ~${EXTRA_COSTS_ORE} öre nät/skatt</span>`;
+                    calculate();
+                    return;
+                }
+                if (priceMode === 'today' && cachedStaticPrices.date === todayStr) {
+                    const totalOre = z.avg_spot_ore + EXTRA_COSTS_ORE;
+                    document.getElementById('price').value = totalOre;
+                    statusEl.innerHTML = `Dagens snittspot (${zone}): <strong>${z.avg_spot_ore} öre</strong><br><span style="font-size:0.78rem;">12-mån snitt: ${z.annual_avg_spot_ore} öre · + ~${EXTRA_COSTS_ORE} öre nät/skatt</span>`;
+                    calculate();
+                    return;
+                }
             }
         } catch (_) {
             // Faller vidare till live-API
