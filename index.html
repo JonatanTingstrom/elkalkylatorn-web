@@ -434,15 +434,6 @@
             </div>
         </section>
 
-        <aside class="affiliate-box" aria-label="Jämför elavtal">
-            <div>
-                <h3 id="affiliate-headline">Betalar du för mycket för elen?</h3>
-                <p id="affiliate-copy">Jämför elavtal gratis på 30 sekunder. Många hushåll sänker sin elkostnad med 1 500–3 500 kr per år genom att slippa dyra tillsvidareavtal och påslag.</p>
-                <div class="ad-disclosure">Annonslänk – vi kan få ersättning om du byter avtal via länken, utan extra kostnad för dig.</div>
-            </div>
-            <a href="#byt-elavtal-lank" target="_blank" rel="nofollow sponsored noopener" class="cta-btn">Jämför elpriser gratis →</a>
-        </aside>
-
         <section class="card" aria-label="Prylar som sänker elkostnaden">
             <div class="section-title">
                 <span>💡 3 prylar som sänker din elräkning</span>
@@ -672,24 +663,6 @@
         document.getElementById('kwh-day').innerText = formatKWh(kwhDay);
         document.getElementById('kwh-month').innerText = formatKWh(kwhMonth);
         document.getElementById('kwh-year').innerText = formatKWh(kwhYear);
-
-        updateAffiliateCopy(costYear);
-    }
-
-    function updateAffiliateCopy(currentYearCost) {
-        const totalListYear = savedDevices.reduce((sum, d) => sum + d.costYear, 0);
-        const refCost = Math.max(currentYearCost, totalListYear);
-        const headline = document.getElementById('affiliate-headline');
-        const copy = document.getElementById('affiliate-copy');
-
-        if (refCost >= 3000) {
-            const estSave = Math.round((refCost * 0.15) / 50) * 50;
-            headline.innerText = `Sänk din elkostnad på ${formatSEK(refCost)}/år!`;
-            copy.innerText = `Med din förbrukning kan du ofta spara runt ${formatSEK(Math.max(estSave, 500))} per år bara genom att byta till ett billigare elavtal utan onödiga påslag.`;
-        } else {
-            headline.innerText = 'Betalar du för mycket för elen?';
-            copy.innerText = 'Jämför elavtal gratis på 30 sekunder. Många hushåll sänker sin elkostnad med 1 500–3 500 kr per år genom att slippa dyra tillsvidareavtal och påslag.';
-        }
     }
 
     function addDevice() {
