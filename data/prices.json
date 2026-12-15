@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T06:00:00Z",
+  "source": "elprisetjustnu.se",
+  "zones": {
+    "SE1": { "avg_spot_ore": 30, "min_spot_ore": 15, "max_spot_ore": 55 },
+    "SE2": { "avg_spot_ore": 30, "min_spot_ore": 15, "max_spot_ore": 55 },
+    "SE3": { "avg_spot_ore": 70, "min_spot_ore": 35, "max_spot_ore": 120 },
+    "SE4": { "avg_spot_ore": 100, "min_spot_ore": 50, "max_spot_ore": 160 }
+  }
+}

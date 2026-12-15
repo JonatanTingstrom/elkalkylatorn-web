@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elkalkylatorn – Räkna ut vad dina elprylar kostar per månad &amp; år (2026)</title>
+    <meta name="description" content="Räkna enkelt ut elförbrukning och elkostnad för dina apparater i hemmet med dagens spotpris (SE1–SE4). Se kostnad per timme, dygn, månad och år i kronor.">
+    <meta name="robots" content="index, follow">
+    <!-- Byt ut till din riktiga domän när du publicerar -->
+    <link rel="canonical" href="https://elkalkylatorn.se/">
+
+    <!-- Open Graph / Delning i sociala medier -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Elkalkylatorn – Räkna ut vad dina elprylar kostar">
+    <meta property="og:description" content="Se exakt vad gamingdatorn, golvvärmen eller elbilsladdaren kostar per månad och år med aktuellt elpris.">
+    <meta property="og:locale" content="sv_SE">
+
+    <!-- Strukturerad data (JSON-LD) för bättre synlighet i Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Elkalkylatorn",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All",
+      "inLanguage": "sv",
+      "description": "Kostnadsfri kalkylator för att räkna ut elförbrukning och elkostnad per timme, dygn, månad och år i Sverige.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "SEK"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Hur räknar man ut elkostnaden för en apparat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Formeln är: (Effekt i Watt / 1000) × Antal timmar × Totalt elpris i kr/kWh. En apparat på 2000 W (2 kW) som används i 1 timme förbrukar 2 kWh."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vad är ett normalt totalt elpris i Sverige?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Utöver spotpriset tillkommer elnätsavgift, energiskatt och 25 % moms. Därför ligger den faktiska totalkostnaden ofta mellan 130 och 230 öre/kWh beroende på elområde (SE1–SE4)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hur kan jag sänka min elkostnad snabbast?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Du kan dels jämföra elavtal för att sänka påslag och månadsavgifter, och dels flytta tung förbrukning som elbilsladdning och torktumlare till billigare timmar samt använda smarta uttag med elmätare."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-hover: #115e59;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --accent-bg: #f0fdfa;
+            --accent-border: #ccfbf1;
+            --amber-bg: #fffbeb;
+            --amber-border: #fde68a;
+            --amber-text: #92400e;
+            --amber-cta: #d97706;
+            --amber-cta-hover: #b45309;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+        .container { max-width: 820px; margin: 0 auto; }
+
+        header { text-align: center; margin-bottom: 20px; }
+        header h1 { font-size: 2rem; color: var(--primary); margin-bottom: 6px; }
+        header p { color: var(--muted); font-size: 1rem; }
+
+        .ad-slot {
+            background: #f1f5f9;
+            border: 1px dashed #cbd5e1;
+            color: #64748b;
+            text-align: center;
+            padding: 16px;
+            min-height: 96px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 0.85rem;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .zone-bar {
+            background: var(--accent-bg);
+            border: 1px solid var(--accent-border);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .zone-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+        .zone-btn {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            padding: 5px 11px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: var(--text);
+        }
+        .zone-btn.active, .zone-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+        .spot-status { font-size: 0.85rem; color: var(--muted); }
+        .spot-status strong { color: var(--primary); }
+
+        .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .preset-btn {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            color: var(--text);
+        }
+        .preset-btn:hover, .preset-btn.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--accent-bg);
+            font-weight: 600;
+        }
+
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+
+        .form-group { display: flex; flex-direction: column; }
+        label { font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+        input[type="number"], input[type="text"] {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            width: 100%;
+        }
+        input:focus { outline: none; border-color: var(--primary); }
+        .hint { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+        .results {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 22px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        @media (max-width: 600px) { .results { grid-template-columns: repeat(2, 1fr); } }
+
+        .res-box {
+            background: var(--accent-bg);
+            border: 1px solid var(--accent-border);
+            padding: 14px 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .res-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .res-val { font-size: 1.35rem; font-weight: 700; color: var(--primary); margin-top: 4px; }
+        .res-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+        .add-row {
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-ghost {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .btn-ghost:hover { color: #dc2626; border-color: #fca5a5; }
+
+        .device-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+        .device-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg);
+            flex-wrap: wrap;
+        }
+        .device-info strong { display: block; font-size: 0.95rem; }
+        .device-info span { font-size: 0.82rem; color: var(--muted); }
+        .device-cost { text-align: right; display: flex; align-items: center; gap: 12px; }
+        .device-cost strong { color: var(--primary); font-size: 1rem; }
+        .list-summary {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .list-summary-val { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+
+        .affiliate-box {
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .affiliate-box h3 { font-size: 1.08rem; color: var(--amber-text); margin-bottom: 4px; }
+        .affiliate-box p { font-size: 0.92rem; color: #78350f; max-width: 520px; }
+        .cta-btn {
+            background: var(--amber-cta);
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            display: inline-block;
+            transition: background 0.15s;
+        }
+        .cta-btn:hover { background: var(--amber-cta-hover); }
+        .ad-disclosure { font-size: 0.75rem; color: #92400e; opacity: 0.85; margin-top: 6px; }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 12px;
+        }
+        @media (max-width: 700px) { .tips-grid { grid-template-columns: 1fr; } }
+        .tip-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .tip-card h3 { font-size: 0.98rem; color: var(--text); }
+        .tip-card p { font-size: 0.85rem; color: var(--muted); }
+        .tip-link {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+        }
+        .tip-link:hover { text-decoration: underline; }
+
+        .table-wrap { overflow-x: auto; margin-top: 12px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+        th { background: var(--bg); color: var(--muted); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; }
+
+        .seo-text h2 { font-size: 1.2rem; margin: 18px 0 8px; color: var(--text); }
+        .seo-text h2:first-child { margin-top: 0; }
+        .seo-text p { color: var(--muted); font-size: 0.95rem; margin-bottom: 12px; }
+        details { border-bottom: 1px solid var(--border); padding: 12px 0; }
+        details:last-child { border-bottom: none; }
+        summary { font-weight: 600; cursor: pointer; font-size: 0.96rem; }
+        details p { margin-top: 8px; margin-bottom: 0; color: var(--muted); font-size: 0.92rem; }
+
+        footer {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 32px;
+            padding-bottom: 24px;
+        }
+        footer a { color: var(--primary); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>⚡ Elkalkylatorn</h1>
+        <p>Räkna ut exakt vad dina apparater kostar – per timme, dygn, månad och år.</p>
+    </header>
+
+    <div class="ad-slot" aria-label="Annonsplats">
+        Annonsplats (Responsiv AdSense / 728×90)
+    </div>
+
+    <main>
+        <section class="card" aria-label="Elkostnadskalkylator">
+            <div class="zone-bar">
+                <div>
+                    <span style="font-size: 0.85rem; font-weight: 600; display:block; margin-bottom:4px;">Välj elområde (dagens snittpris inkl. elnät, skatt &amp; moms):</span>
+                    <div class="zone-buttons" role="group" aria-label="Elområde">
+                        <button type="button" class="zone-btn" onclick="selectZone('SE1', this)">SE1 (Luleå)</button>
+                        <button type="button" class="zone-btn" onclick="selectZone('SE2', this)">SE2 (Sundsvall)</button>
+                        <button type="button" class="zone-btn active" onclick="selectZone('SE3', this)">SE3 (Stockholm)</button>
+                        <button type="button" class="zone-btn" onclick="selectZone('SE4', this)">SE4 (Malmö)</button>
+                    </div>
+                </div>
+                <div class="spot-status" id="spot-status">
+                    Laddar dagens elpris...
+                </div>
+            </div>
+
+            <label style="display:block; margin-bottom:8px;">Snabbval (klicka för att fylla i):</label>
+            <div class="presets">
+                <button type="button" class="preset-btn" onclick="setPreset('Gamingdator', 450, 4, 30, this)">🖥️ Gamingdator (450W)</button>
+                <button type="button" class="preset-btn" onclick="setPreset('Kupévärmare', 2000, 1.5, 30, this)">🔥 Kupévärmare (2000W)</button>
+                <button type="button" class="preset-btn" onclick="setPreset('Kyl & Frys', 150, 24, 30, this)">❄️ Kyl &amp; Frys (150W)</button>
+                <button type="button" class="preset-btn" onclick="setPreset('Elbilsladdare', 3700, 3, 15, this)">🔌 Elbilsladdare (3.7 kW)</button>
+                <button type="button" class="preset-btn" onclick="setPreset('Golvvärme', 1200, 6, 30, this)">♨️ Golvvärme (1200W)</button>
+                <button type="button" class="preset-btn" onclick="setPreset('Torktumlare', 2500, 1, 12, this)">🧺 Torktumlare (2500W)</button>
+                <button type="button" class="preset-btn" onclick="setPreset('TV 65&quot; OLED', 140, 4, 30, this)">📺 TV (140W)</button>
+            </div>
+
+            <div class="grid">
+                <div class="form-group">
+                    <label for="watt">Effekt (Watt)</label>
+                    <input type="number" id="watt" value="1000" min="0" oninput="calculate()">
+                    <span class="hint">1 kW = 1000 Watt. Står ofta på apparatens etikett.</span>
+                </div>
+                <div class="form-group">
+                    <label for="price">Totalt elpris (öre/kWh)</label>
+                    <input type="number" id="price" value="165" min="0" oninput="calculate()">
+                    <span class="hint">Inkl. elhandel, elnät, energiskatt &amp; moms (ofta 130–230 öre).</span>
+                </div>
+                <div class="form-group">
+                    <label for="hours">Användning per dygn (timmar)</label>
+                    <input type="number" id="hours" value="4" min="0" max="24" step="0.5" oninput="calculate()">
+                </div>
+                <div class="form-group">
+                    <label for="days">Dagar per månad</label>
+                    <input type="number" id="days" value="30" min="1" max="31" oninput="calculate()">
+                </div>
+            </div>
+
+            <div class="results">
+                <div class="res-box">
+                    <div class="res-label">Per timme</div>
+                    <div class="res-val" id="res-hour">1,65 kr</div>
+                    <div class="res-sub" id="kwh-hour">1,0 kWh</div>
+                </div>
+                <div class="res-box">
+                    <div class="res-label">Per dygn</div>
+                    <div class="res-val" id="res-day">6,60 kr</div>
+                    <div class="res-sub" id="kwh-day">4,0 kWh</div>
+                </div>
+                <div class="res-box">
+                    <div class="res-label">Per månad</div>
+                    <div class="res-val" id="res-month">198 kr</div>
+                    <div class="res-sub" id="kwh-month">120 kWh</div>
+                </div>
+                <div class="res-box">
+                    <div class="res-label">Per år</div>
+                    <div class="res-val" id="res-year">2 376 kr</div>
+                    <div class="res-sub" id="kwh-year">1 440 kWh</div>
+                </div>
+            </div>
+
+            <div class="add-row">
+                <input type="text" id="device-name" placeholder="Namn på pryl (t.ex. Gamingdator)" style="flex: 1; min-width: 180px;">
+                <button type="button" class="btn-primary" onclick="addDevice()">+ Lägg till i min lista</button>
+            </div>
+        </section>
+
+        <section class="card" id="list-card" style="display: none;" aria-label="Mina tillagda apparater">
+            <div class="section-title">
+                <span>📋 Min elförbrukning (sparad lokalt)</span>
+                <button type="button" class="btn-ghost" onclick="clearDevices()">Rensa lista</button>
+            </div>
+            <div class="device-list" id="device-list"></div>
+            <div class="list-summary">
+                <div>
+                    <div style="font-size: 0.85rem; color: var(--muted);">Total kostnad för dina apparater:</div>
+                    <div class="list-summary-val" id="list-total">0 kr / mån (0 kr / år)</div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="affiliate-box" aria-label="Jämför elavtal">
+            <div>
+                <h3 id="affiliate-headline">Betalar du för mycket för elen?</h3>
+                <p id="affiliate-copy">Jämför elavtal gratis på 30 sekunder. Många hushåll sänker sin elkostnad med 1 500–3 500 kr per år genom att slippa dyra tillsvidareavtal och påslag.</p>
+                <div class="ad-disclosure">Annonslänk – vi kan få ersättning om du byter avtal via länken, utan extra kostnad för dig.</div>
+            </div>
+            <a href="#byt-elavtal-lank" target="_blank" rel="nofollow sponsored noopener" class="cta-btn">Jämför elpriser gratis →</a>
+        </aside>
+
+        <div class="ad-slot" aria-label="Annonsplats">
+            Annonsplats (Responsiv AdSense)
+        </div>
+
+        <section class="card" aria-label="Prylar som sänker elkostnaden">
+            <div class="section-title">
+                <span>💡 3 prylar som sänker din elräkning</span>
+                <span style="font-size: 0.78rem; color: var(--muted); font-weight: 400;">Innehåller annonslänkar</span>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div>
+                        <h3>Smart plug med elmätare</h3>
+                        <p>Se exakt vad datorn, TV:n eller elementet drar i realtid och stäng av standby automatiskt via mobilen.</p>
+                    </div>
+                    <a href="#smart-plug-lank" target="_blank" rel="nofollow sponsored noopener" class="tip-link">Se pris på smarta uttag →</a>
+                </div>
+                <div class="tip-card">
+                    <div>
+                        <h3>Snålspolande duschmunstycke</h3>
+                        <p>Varmvatten står ofta för 20 % av hushållets el. Byt munstycke på 2 minuter och halvera vattenåtgången.</p>
+                    </div>
+                    <a href="#duschmunstycke-lank" target="_blank" rel="nofollow sponsored noopener" class="tip-link">Se bästsäljande munstycken →</a>
+                </div>
+                <div class="tip-card">
+                    <div>
+                        <h3>Smart termostat / elementvakt</h3>
+                        <p>Sänk temperaturen automatiskt när du sover eller är på jobbet. Varje grad sparar ca 5 % i uppvärmning.</p>
+                    </div>
+                    <a href="#termostat-lank" target="_blank" rel="nofollow sponsored noopener" class="tip-link">Jämför smarta termostater →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="card seo-text" aria-label="Jämförelsetabell för vanliga apparater">
+            <h2>Vad kostar vanliga elprylar i Sverige?</h2>
+            <p>Tabellen nedan visar uppskattad kostnad vid ett totalt elpris på <strong>165 öre/kWh</strong> (inkl. elnät, skatt och moms):</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Apparat</th>
+                            <th>Effekt</th>
+                            <th>Användning</th>
+                            <th>Kostnad / mån</th>
+                            <th>Kostnad / år</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Kyl &amp; Frys (snitt)</td>
+                            <td>150 W</td>
+                            <td>24 h / dygn</td>
+                            <td>~178 kr</td>
+                            <td>~2 138 kr</td>
+                        </tr>
+                        <tr>
+                            <td>Gamingdator + skärm</td>
+                            <td>450 W</td>
+                            <td>4 h / dygn</td>
+                            <td>~89 kr</td>
+                            <td>~1 069 kr</td>
+                        </tr>
+                        <tr>
+                            <td>Golvvärme (badrum)</td>
+                            <td>1 200 W</td>
+                            <td>6 h / dygn</td>
+                            <td>~356 kr</td>
+                            <td>~4 277 kr</td>
+                        </tr>
+                        <tr>
+                            <td>Torktumlare</td>
+                            <td>2 500 W</td>
+                            <td>1 h, 12 ggr/mån</td>
+                            <td>~50 kr</td>
+                            <td>~594 kr</td>
+                        </tr>
+                        <tr>
+                            <td>Elbilsladdare (hemmabox)</td>
+                            <td>3 700 W</td>
+                            <td>3 h, 15 ggr/mån</td>
+                            <td>~275 kr</td>
+                            <td>~3 297 kr</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card seo-text" aria-label="Vanliga frågor om elkostnad">
+            <h2>Vanliga frågor om elförbrukning &amp; elpris</h2>
+            <details open>
+                <summary>Hur räknar man ut elkostnaden själv?</summary>
+                <p>Formeln för att räkna ut vad en elektrisk apparat kostar att använda är enkel: <strong>(Effekt i Watt / 1000) × Antal timmar × Totalt elpris i kronor</strong>. En apparat på 2 000 Watt (2 kW) som är igång i 1 timme förbrukar 2 kWh.</p>
+            </details>
+            <details>
+                <summary>Vad ingår i ett totalt elpris i Sverige?</summary>
+                <p>Många glömmer att spotpriset på elbörsen bara är en del av fakturan. Utöver själva elhandelspriset tillkommer elnätsavgift (överföring), energiskatt och 25 % moms. Därför ligger den faktiska totalkostnaden per kWh ofta ca 90–115 öre högre än själva spotpriset.</p>
+            </details>
+            <details>
+                <summary>Vilket elområde tillhör jag (SE1–SE4)?</summary>
+                <p>Sverige är uppdelat i fyra elområden: <strong>SE1</strong> (Luleå/Norrbotten), <strong>SE2</strong> (Sundsvall/Mellannorrland), <strong>SE3</strong> (Stockholm/Svealand och norra Götaland) samt <strong>SE4</strong> (Malmö/Södra Sverige). Du ser ditt elområde på din elräkning.</p>
+            </details>
+            <details>
+                <summary>Hur sparar jag mest pengar på elräkningen?</summary>
+                <p>De två största vinsterna för de flesta hushåll är att se över sitt elavtal (undvika dyra rörliga påslag eller anvisningsavtal) samt att sänka uppvärmningen med 1–2 grader och styra elbilsladdning till natten.</p>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Elkalkylatorn – Kostnadsfritt verktyg för att beräkna elförbrukning.</p>
+        <p style="margin-top: 6px;">
+            <a href="integritetspolicy.html">Integritetspolicy &amp; Cookies</a> ·
+            Spotprisdata från <a href="https://www.elprisetjustnu.se" target="_blank" rel="noopener">elprisetjustnu.se</a>
+        </p>
+    </footer>
+</div>
+
+<script>
+    const EXTRA_COSTS_ORE = 95;
+    const FALLBACK_TOTAL_PRICES = { SE1: 125, SE2: 125, SE3: 165, SE4: 195 };
+    let currentZone = 'SE3';
+    let cachedStaticPrices = null;
+    let savedDevices = JSON.parse(localStorage.getItem('elkalkylatorn_devices') || '[]');
+
+    function formatSEK(num) {
+        if (num < 10) return num.toFixed(2).replace('.', ',') + ' kr';
+        return Math.round(num).toLocaleString('sv-SE') + ' kr';
+    }
+
+    function formatKWh(num) {
+        if (num < 10) return num.toFixed(1).replace('.', ',') + ' kWh';
+        return Math.round(num).toLocaleString('sv-SE') + ' kWh';
+    }
+
+    function setPreset(name, watt, hours, days, btn) {
+        document.getElementById('device-name').value = name;
+        document.getElementById('watt').value = watt;
+        document.getElementById('hours').value = hours;
+        document.getElementById('days').value = days;
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        calculate();
+    }
+
+    async function selectZone(zone, btn) {
+        currentZone = zone;
+        document.querySelectorAll('.zone-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        await loadSpotPrice(zone);
+    }
+
+    async function loadSpotPrice(zone) {
+        const statusEl = document.getElementById('spot-status');
+        statusEl.innerText = 'Hämtar dagens pris för ' + zone + '...';
+
+        const todayStr = new Date().toISOString().slice(0, 10);
+
+        // 1. Försök läsa statisk data genererad av Python-backend (data/prices.json)
+        try {
+            if (!cachedStaticPrices) {
+                const res = await fetch('data/prices.json', { cache: 'no-cache' });
+                if (res.ok) cachedStaticPrices = await res.json();
+            }
+            if (cachedStaticPrices && cachedStaticPrices.date === todayStr && cachedStaticPrices.zones && cachedStaticPrices.zones[zone]) {
+                const z = cachedStaticPrices.zones[zone];
+                const totalOre = z.avg_spot_ore + EXTRA_COSTS_ORE;
+                document.getElementById('price').value = totalOre;
+                statusEl.innerHTML = `Dagens snittspot (${zone}): <strong>${z.avg_spot_ore} öre</strong> (+ ~${EXTRA_COSTS_ORE} öre nät/skatt)`;
+                calculate();
+                return;
+            }
+        } catch (_) {
+            // Faller vidare till live-API
+        }
+
+        // 2. Fallback: hämta direkt från elprisetjustnu.se
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const url = `https://www.elprisetjustnu.se/api/v1/prices/${year}/${month}-${day}_${zone}.json`;
+
+        try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('Kunde inte hämta pris');
+            const data = await res.json();
+            if (!Array.isArray(data) || data.length === 0) throw new Error('Tom data');
+
+            const avgSek = data.reduce((sum, item) => sum + item.SEK_per_kWh, 0) / data.length;
+            const spotOre = Math.round(avgSek * 100);
+            const totalOre = spotOre + EXTRA_COSTS_ORE;
+
+            document.getElementById('price').value = totalOre;
+            statusEl.innerHTML = `Dagens snittspot (${zone}): <strong>${spotOre} öre</strong> (+ ~${EXTRA_COSTS_ORE} öre nät/skatt)`;
+            calculate();
+        } catch (err) {
+            const fallback = FALLBACK_TOTAL_PRICES[zone] || 165;
+            document.getElementById('price').value = fallback;
+            statusEl.innerHTML = `Visar riktvärde för ${zone}: <strong>${fallback} öre/kWh</strong>`;
+            calculate();
+        }
+    }
+
+    function calculate() {
+        const watt = parseFloat(document.getElementById('watt').value) || 0;
+        const priceOre = parseFloat(document.getElementById('price').value) || 0;
+        const hours = parseFloat(document.getElementById('hours').value) || 0;
+        const days = parseFloat(document.getElementById('days').value) || 0;
+
+        const kw = watt / 1000;
+        const priceSek = priceOre / 100;
+
+        const kwhHour = kw;
+        const kwhDay = kw * hours;
+        const kwhMonth = kwhDay * days;
+        const kwhYear = kwhMonth * 12;
+
+        const costHour = kwhHour * priceSek;
+        const costDay = kwhDay * priceSek;
+        const costMonth = kwhMonth * priceSek;
+        const costYear = kwhYear * priceSek;
+
+        document.getElementById('res-hour').innerText = formatSEK(costHour);
+        document.getElementById('res-day').innerText = formatSEK(costDay);
+        document.getElementById('res-month').innerText = formatSEK(costMonth);
+        document.getElementById('res-year').innerText = formatSEK(costYear);
+
+        document.getElementById('kwh-hour').innerText = formatKWh(kwhHour);
+        document.getElementById('kwh-day').innerText = formatKWh(kwhDay);
+        document.getElementById('kwh-month').innerText = formatKWh(kwhMonth);
+        document.getElementById('kwh-year').innerText = formatKWh(kwhYear);
+
+        updateAffiliateCopy(costYear);
+    }
+
+    function updateAffiliateCopy(currentYearCost) {
+        const totalListYear = savedDevices.reduce((sum, d) => sum + d.costYear, 0);
+        const refCost = Math.max(currentYearCost, totalListYear);
+        const headline = document.getElementById('affiliate-headline');
+        const copy = document.getElementById('affiliate-copy');
+
+        if (refCost >= 3000) {
+            const estSave = Math.round((refCost * 0.15) / 50) * 50;
+            headline.innerText = `Sänk din elkostnad på ${formatSEK(refCost)}/år!`;
+            copy.innerText = `Med din förbrukning kan du ofta spara runt ${formatSEK(Math.max(estSave, 500))} per år bara genom att byta till ett billigare elavtal utan onödiga påslag.`;
+        } else {
+            headline.innerText = 'Betalar du för mycket för elen?';
+            copy.innerText = 'Jämför elavtal gratis på 30 sekunder. Många hushåll sänker sin elkostnad med 1 500–3 500 kr per år genom att slippa dyra tillsvidareavtal och påslag.';
+        }
+    }
+
+    function addDevice() {
+        const nameInput = document.getElementById('device-name');
+        const name = nameInput.value.trim() || 'Apparat ' + (savedDevices.length + 1);
+        const watt = parseFloat(document.getElementById('watt').value) || 0;
+        const priceOre = parseFloat(document.getElementById('price').value) || 0;
+        const hours = parseFloat(document.getElementById('hours').value) || 0;
+        const days = parseFloat(document.getElementById('days').value) || 0;
+
+        if (watt <= 0) return;
+
+        const costMonth = (watt / 1000) * hours * days * (priceOre / 100);
+        const costYear = costMonth * 12;
+
+        savedDevices.push({ name, watt, hours, days, costMonth, costYear });
+        localStorage.setItem('elkalkylatorn_devices', JSON.stringify(savedDevices));
+        nameInput.value = '';
+        renderDeviceList();
+        calculate();
+    }
+
+    function removeDevice(index) {
+        savedDevices.splice(index, 1);
+        localStorage.setItem('elkalkylatorn_devices', JSON.stringify(savedDevices));
+        renderDeviceList();
+        calculate();
+    }
+
+    function clearDevices() {
+        savedDevices = [];
+        localStorage.removeItem('elkalkylatorn_devices');
+        renderDeviceList();
+        calculate();
+    }
+
+    function renderDeviceList() {
+        const card = document.getElementById('list-card');
+        const listEl = document.getElementById('device-list');
+        const totalEl = document.getElementById('list-total');
+
+        if (savedDevices.length === 0) {
+            card.style.display = 'none';
+            return;
+        }
+
+        card.style.display = 'block';
+        listEl.innerHTML = '';
+
+        let totalMonth = 0;
+        let totalYear = 0;
+
+        savedDevices.forEach((d, idx) => {
+            totalMonth += d.costMonth;
+            totalYear += d.costYear;
+
+            const item = document.createElement('div');
+            item.className = 'device-item';
+            item.innerHTML = `
+                <div class="device-info">
+                    <strong>${escapeHtml(d.name)}</strong>
+                    <span>${d.watt} W · ${d.hours} h/dygn · ${d.days} dagar/mån</span>
+                </div>
+                <div class="device-cost">
+                    <div>
+                        <strong>${formatSEK(d.costMonth)} / mån</strong>
+                        <div style="font-size:0.78rem; color:var(--muted);">${formatSEK(d.costYear)} / år</div>
+                    </div>
+                    <button type="button" class="btn-ghost" onclick="removeDevice(${idx})" aria-label="Ta bort ${escapeHtml(d.name)}">✕</button>
+                </div>
+            `;
+            listEl.appendChild(item);
+        });
+
+        totalEl.innerText = `${formatSEK(totalMonth)} / mån (${formatSEK(totalYear)} / år)`;
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[m]);
+    }
+
+    renderDeviceList();
+    loadSpotPrice(currentZone);
+</script>
+
+</body>
+</html>
