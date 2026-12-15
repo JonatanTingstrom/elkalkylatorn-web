@@ -166,14 +166,22 @@
 
         .form-group { display: flex; flex-direction: column; }
         label { font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
-        input[type="number"], input[type="text"] {
+        input[type="number"], input[type="text"], select {
             padding: 10px 12px;
             border: 1px solid var(--border);
             border-radius: 8px;
             font-size: 1rem;
             width: 100%;
+            background: #ffffff;
         }
-        input:focus { outline: none; border-color: var(--primary); }
+        input:focus, select:focus { outline: none; border-color: var(--primary); }
+        .product-picker {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.4fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        @media (max-width: 700px) { .product-picker { grid-template-columns: 1fr; } }
         .hint { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
 
         .results {
@@ -368,6 +376,17 @@
                 <button type="button" class="preset-btn" onclick="setPreset('Golvvärme', 1200, 6, 30, this)">♨️ Golvvärme (1200W)</button>
                 <button type="button" class="preset-btn" onclick="setPreset('Torktumlare', 2500, 1, 12, this)">🧺 Torktumlare (2500W)</button>
                 <button type="button" class="preset-btn" onclick="setPreset('TV 65&quot; OLED', 140, 4, 30, this)">📺 TV (140W)</button>
+            </div>
+
+            <label style="display:block; margin-bottom:8px;">Eller välj från produktdatabasen:</label>
+            <div class="product-picker">
+                <select id="product-category" aria-label="Filtrera kategori" onchange="filterProducts()">
+                    <option value="">Alla kategorier</option>
+                </select>
+                <input type="text" id="product-search" placeholder="Sök pryl (t.ex. PS5, airfryer)..." aria-label="Sök produkt" oninput="filterProducts()">
+                <select id="product-select" aria-label="Välj produkt" onchange="selectCatalogProduct()">
+                    <option value="">Välj produkt...</option>
+                </select>
             </div>
 
             <div class="grid">
@@ -746,8 +765,58 @@
         })[m]);
     }
 
+    let catalogProducts = [];
+
+    async function loadProductCatalog() {
+        try {
+            const res = await fetch('data/products.json', { cache: 'no-cache' });
+            if (!res.ok) return;
+            const data = await res.json();
+            catalogProducts = Array.isArray(data.products) ? data.products : [];
+
+            const catSelect = document.getElementById('product-category');
+            (data.categories || []).forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat;
+                opt.textContent = cat;
+                catSelect.appendChild(opt);
+            });
+            filterProducts();
+        } catch (_) {
+            // Produktdatabas är valfri om den inte laddas
+        }
+    }
+
+    function filterProducts() {
+        const cat = document.getElementById('product-category').value;
+        const query = document.getElementById('product-search').value.trim().toLowerCase();
+        const select = document.getElementById('product-select');
+
+        const filtered = catalogProducts.filter(p => {
+            const matchesCat = !cat || p.category === cat;
+            const matchesQuery = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+            return matchesCat && matchesQuery;
+        });
+
+        select.innerHTML = `<option value="">Välj produkt (${filtered.length} st)...</option>`;
+        filtered.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.id;
+            opt.textContent = `${p.name} (${p.watt} W)`;
+            select.appendChild(opt);
+        });
+    }
+
+    function selectCatalogProduct() {
+        const id = document.getElementById('product-select').value;
+        const product = catalogProducts.find(p => p.id === id);
+        if (!product) return;
+        setPreset(product.name, product.watt, product.hours, product.days, null);
+    }
+
     renderDeviceList();
     loadSpotPrice(currentZone);
+    loadProductCatalog();
 </script>
 
 </body>

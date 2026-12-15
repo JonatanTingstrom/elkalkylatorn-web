@@ -1,0 +1,331 @@
+{
+  "generated_at": "2026-12-15T17:37:17Z",
+  "count": 35,
+  "eprel_enabled": false,
+  "categories": [
+    "Belysning & Övrigt",
+    "Dator & Gaming",
+    "Elbil & Utomhus",
+    "Kök",
+    "TV & Ljud",
+    "Vitvaror",
+    "Värme & Klimat"
+  ],
+  "products": [
+    {
+      "id": "led-bulbs-10",
+      "name": "10 st LED-lampor (hemmet)",
+      "category": "Belysning & Övrigt",
+      "watt": 70,
+      "hours": 5.0,
+      "days": 30,
+      "kwh_month": 10.5
+    },
+    {
+      "id": "vacuum-corded",
+      "name": "Dammsugare (vanlig)",
+      "category": "Belysning & Övrigt",
+      "watt": 850,
+      "hours": 0.5,
+      "days": 8,
+      "kwh_month": 3.4
+    },
+    {
+      "id": "hairdryer",
+      "name": "Hårtork",
+      "category": "Belysning & Övrigt",
+      "watt": 2000,
+      "hours": 0.2,
+      "days": 20,
+      "kwh_month": 8.0
+    },
+    {
+      "id": "laptop-work",
+      "name": "Bärbar dator + extern skärm",
+      "category": "Dator & Gaming",
+      "watt": 65,
+      "hours": 8.0,
+      "days": 22,
+      "kwh_month": 11.44
+    },
+    {
+      "id": "gaming-pc-high",
+      "name": "Gamingdator (high-end RTX + skärm)",
+      "category": "Dator & Gaming",
+      "watt": 700,
+      "hours": 4.0,
+      "days": 30,
+      "kwh_month": 84.0
+    },
+    {
+      "id": "gaming-pc-mid",
+      "name": "Gamingdator (mellanklass + skärm)",
+      "category": "Dator & Gaming",
+      "watt": 450,
+      "hours": 4.0,
+      "days": 30,
+      "kwh_month": 54.0
+    },
+    {
+      "id": "ps5",
+      "name": "PlayStation 5 (under spel)",
+      "category": "Dator & Gaming",
+      "watt": 200,
+      "hours": 2.5,
+      "days": 30,
+      "kwh_month": 15.0
+    },
+    {
+      "id": "router-wifi",
+      "name": "WiFi-router & fiberbox (alltid på)",
+      "category": "Dator & Gaming",
+      "watt": 18,
+      "hours": 24.0,
+      "days": 30,
+      "kwh_month": 12.96
+    },
+    {
+      "id": "xbox-series-x",
+      "name": "Xbox Series X (under spel)",
+      "category": "Dator & Gaming",
+      "watt": 180,
+      "hours": 2.5,
+      "days": 30,
+      "kwh_month": 13.5
+    },
+    {
+      "id": "ev-charger-37",
+      "name": "Elbilsladdare 1-fas (3,7 kW)",
+      "category": "Elbil & Utomhus",
+      "watt": 3700,
+      "hours": 3.0,
+      "days": 15,
+      "kwh_month": 166.5
+    },
+    {
+      "id": "ev-charger-11",
+      "name": "Elbilsladdare 3-fas (11 kW)",
+      "category": "Elbil & Utomhus",
+      "watt": 11000,
+      "hours": 2.0,
+      "days": 10,
+      "kwh_month": 220.0
+    },
+    {
+      "id": "robot-mower",
+      "name": "Robotgräsklippare (laddning)",
+      "category": "Elbil & Utomhus",
+      "watt": 40,
+      "hours": 4.0,
+      "days": 30,
+      "kwh_month": 4.8
+    },
+    {
+      "id": "spa-bath",
+      "name": "Spabad utomhus (underhållsvärme)",
+      "category": "Elbil & Utomhus",
+      "watt": 450,
+      "hours": 24.0,
+      "days": 30,
+      "kwh_month": 324.0
+    },
+    {
+      "id": "airfryer",
+      "name": "Airfryer (Philips / Ninja)",
+      "category": "Kök",
+      "watt": 1800,
+      "hours": 0.5,
+      "days": 20,
+      "kwh_month": 18.0
+    },
+    {
+      "id": "induction-hob",
+      "name": "Induktionshäll (2 plattor)",
+      "category": "Kök",
+      "watt": 2800,
+      "hours": 0.5,
+      "days": 25,
+      "kwh_month": 35.0
+    },
+    {
+      "id": "coffee-maker",
+      "name": "Kaffebryggare (Moccamaster)",
+      "category": "Kök",
+      "watt": 1520,
+      "hours": 0.5,
+      "days": 30,
+      "kwh_month": 22.8
+    },
+    {
+      "id": "microwave",
+      "name": "Mikrovågsugn",
+      "category": "Kök",
+      "watt": 1200,
+      "hours": 0.25,
+      "days": 30,
+      "kwh_month": 9.0
+    },
+    {
+      "id": "oven",
+      "name": "Ugn (200 °C varmluft)",
+      "category": "Kök",
+      "watt": 2200,
+      "hours": 1.0,
+      "days": 15,
+      "kwh_month": 33.0
+    },
+    {
+      "id": "kettle",
+      "name": "Vattenkokare",
+      "category": "Kök",
+      "watt": 2200,
+      "hours": 0.25,
+      "days": 30,
+      "kwh_month": 16.5
+    },
+    {
+      "id": "qled-tv-55",
+      "name": "LED/QLED TV 55 tum",
+      "category": "TV & Ljud",
+      "watt": 95,
+      "hours": 4.0,
+      "days": 30,
+      "kwh_month": 11.4
+    },
+    {
+      "id": "oled-tv-65",
+      "name": "OLED TV 65 tum (snitt)",
+      "category": "TV & Ljud",
+      "watt": 140,
+      "hours": 4.0,
+      "days": 30,
+      "kwh_month": 16.8
+    },
+    {
+      "id": "soundbar",
+      "name": "Soundbar + subwoofer (aktiv)",
+      "category": "TV & Ljud",
+      "watt": 45,
+      "hours": 4.0,
+      "days": 30,
+      "kwh_month": 5.4
+    },
+    {
+      "id": "dishwasher",
+      "name": "Diskmaskin (ekoprogram)",
+      "category": "Vitvaror",
+      "watt": 850,
+      "hours": 1.5,
+      "days": 25,
+      "kwh_month": 31.87
+    },
+    {
+      "id": "freezer-chest",
+      "name": "Frysbox i garage/källare",
+      "category": "Vitvaror",
+      "watt": 120,
+      "hours": 24.0,
+      "days": 30,
+      "kwh_month": 86.4
+    },
+    {
+      "id": "fridge-freezer",
+      "name": "Kyl & Frys (kombi, snitt)",
+      "category": "Vitvaror",
+      "watt": 150,
+      "hours": 24.0,
+      "days": 30,
+      "kwh_month": 108.0
+    },
+    {
+      "id": "dryer-condenser",
+      "name": "Torktumlare (kondenstumlare)",
+      "category": "Vitvaror",
+      "watt": 2500,
+      "hours": 1.0,
+      "days": 12,
+      "kwh_month": 30.0
+    },
+    {
+      "id": "dryer-heatpump",
+      "name": "Torktumlare (värmepump)",
+      "category": "Vitvaror",
+      "watt": 900,
+      "hours": 1.5,
+      "days": 12,
+      "kwh_month": 16.2
+    },
+    {
+      "id": "washer",
+      "name": "Tvättmaskin (60 °C tvätt)",
+      "category": "Vitvaror",
+      "watt": 1100,
+      "hours": 1.5,
+      "days": 12,
+      "kwh_month": 19.8
+    },
+    {
+      "id": "dehumidifier",
+      "name": "Avfuktare i källare/tvättstuga",
+      "category": "Värme & Klimat",
+      "watt": 350,
+      "hours": 8.0,
+      "days": 30,
+      "kwh_month": 84.0
+    },
+    {
+      "id": "floor-heating-bath",
+      "name": "Golvvärme badrum (snitt)",
+      "category": "Värme & Klimat",
+      "watt": 600,
+      "hours": 8.0,
+      "days": 30,
+      "kwh_month": 144.0
+    },
+    {
+      "id": "towel-dryer",
+      "name": "Handdukstork (el)",
+      "category": "Värme & Klimat",
+      "watt": 80,
+      "hours": 24.0,
+      "days": 30,
+      "kwh_month": 57.6
+    },
+    {
+      "id": "car-heater",
+      "name": "Kupévärmare + motorvärmare",
+      "category": "Värme & Klimat",
+      "watt": 1800,
+      "hours": 1.5,
+      "days": 20,
+      "kwh_month": 54.0
+    },
+    {
+      "id": "heatpump-air",
+      "name": "Luft-luftvärmepump (vinterdrift)",
+      "category": "Värme & Klimat",
+      "watt": 1100,
+      "hours": 12.0,
+      "days": 30,
+      "kwh_month": 396.0
+    },
+    {
+      "id": "oil-radiator",
+      "name": "Oljefyllt elelement (term. snitt)",
+      "category": "Värme & Klimat",
+      "watt": 1000,
+      "hours": 8.0,
+      "days": 30,
+      "kwh_month": 240.0
+    },
+    {
+      "id": "ac-portable",
+      "name": "Portabel AC (sommar)",
+      "category": "Värme & Klimat",
+      "watt": 1100,
+      "hours": 5.0,
+      "days": 20,
+      "kwh_month": 110.0
+    }
+  ]
+}
