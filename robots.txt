@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://elkalkylatorn.se/sitemap.xml
+Sitemap: https://wattkostnad.se/sitemap.xml

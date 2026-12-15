@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elkalkylatorn – Räkna ut vad dina elprylar kostar per månad &amp; år (2026)</title>
+    <title>WattKostnad – Räkna ut vad dina elprylar kostar per månad &amp; år (2026)</title>
     <meta name="description" content="Räkna enkelt ut elförbrukning och elkostnad för dina apparater i hemmet med dagens spotpris (SE1–SE4). Se kostnad per timme, dygn, månad och år i kronor.">
     <meta name="robots" content="index, follow">
     <!-- Byt ut till din riktiga domän när du publicerar -->
-    <link rel="canonical" href="https://elkalkylatorn.se/">
+    <link rel="canonical" href="https://wattkostnad.se/">
 
     <!-- Open Graph / Delning i sociala medier -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Elkalkylatorn – Räkna ut vad dina elprylar kostar">
+    <meta property="og:title" content="WattKostnad – Räkna ut vad dina elprylar kostar">
     <meta property="og:description" content="Se exakt vad gamingdatorn, golvvärmen eller elbilsladdaren kostar per månad och år med aktuellt elpris.">
     <meta property="og:locale" content="sv_SE">
 
@@ -20,7 +20,7 @@
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "Elkalkylatorn",
+      "name": "WattKostnad",
       "applicationCategory": "UtilityApplication",
       "operatingSystem": "All",
       "inLanguage": "sv",
@@ -346,7 +346,7 @@
 
 <div class="container">
     <header>
-        <h1>⚡ Elkalkylatorn</h1>
+        <h1>⚡ WattKostnad</h1>
         <p>Räkna ut exakt vad dina apparater kostar – per timme, dygn, månad och år.</p>
     </header>
 
@@ -564,7 +564,7 @@
     </main>
 
     <footer>
-        <p>© 2026 Elkalkylatorn – Kostnadsfritt verktyg för att beräkna elförbrukning.</p>
+        <p>© 2026 WattKostnad – Kostnadsfritt verktyg för att beräkna elförbrukning.</p>
         <p style="margin-top: 6px;">
             <a href="integritetspolicy.html">Integritetspolicy &amp; Cookies</a> ·
             Spotprisdata från <a href="https://www.elprisetjustnu.se" target="_blank" rel="noopener">elprisetjustnu.se</a>
@@ -578,7 +578,7 @@
     let currentZone = 'SE3';
     let priceMode = 'annual';
     let cachedStaticPrices = null;
-    let savedDevices = JSON.parse(localStorage.getItem('elkalkylatorn_devices') || '[]');
+    let savedDevices = JSON.parse(localStorage.getItem('wattkostnad_devices') || '[]');
 
     function formatSEK(num) {
         if (num < 10) return num.toFixed(2).replace('.', ',') + ' kr';
@@ -719,7 +719,7 @@
         const costYear = costMonth * 12;
 
         savedDevices.push({ name, watt, hours, days, costMonth, costYear });
-        localStorage.setItem('elkalkylatorn_devices', JSON.stringify(savedDevices));
+        localStorage.setItem('wattkostnad_devices', JSON.stringify(savedDevices));
         nameInput.value = '';
         renderDeviceList();
         calculate();
@@ -727,14 +727,14 @@
 
     function removeDevice(index) {
         savedDevices.splice(index, 1);
-        localStorage.setItem('elkalkylatorn_devices', JSON.stringify(savedDevices));
+        localStorage.setItem('wattkostnad_devices', JSON.stringify(savedDevices));
         renderDeviceList();
         calculate();
     }
 
     function clearDevices() {
         savedDevices = [];
-        localStorage.removeItem('elkalkylatorn_devices');
+        localStorage.removeItem('wattkostnad_devices');
         renderDeviceList();
         calculate();
     }
