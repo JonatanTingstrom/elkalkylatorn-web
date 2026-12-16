@@ -143,6 +143,35 @@
         .spot-status { font-size: 0.85rem; color: var(--muted); }
         .spot-status strong { color: var(--primary); }
 
+        .mode-tabs {
+            display: inline-flex;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 4px;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+        .mode-tab {
+            background: transparent;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 7px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .mode-tab.active {
+            background: var(--card);
+            color: var(--primary);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        .advanced-only { display: none; }
+        .is-advanced .advanced-only { display: flex; }
+        .is-advanced .grid.advanced-only { display: grid; }
+
         .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
         .preset-btn {
             background: var(--bg);
@@ -351,19 +380,24 @@
     </header>
 
     <main>
-        <section class="card" aria-label="Elkostnadskalkylator">
+        <section class="card" id="calc-card" aria-label="Elkostnadskalkylator">
+            <div class="mode-tabs" role="tablist" aria-label="Kalkylatorläge">
+                <button type="button" class="mode-tab active" role="tab" aria-selected="true" onclick="setCalcMode('simple', this)">⚡ Enkel</button>
+                <button type="button" class="mode-tab" role="tab" aria-selected="false" onclick="setCalcMode('advanced', this)">⚙️ Avancerad</button>
+            </div>
+
             <div class="zone-bar">
                 <div>
-                    <span style="font-size: 0.85rem; font-weight: 600; display:block; margin-bottom:4px;">Välj elområde &amp; prisunderlag (inkl. ~95 öre nät, skatt &amp; moms):</span>
+                    <span style="font-size: 0.85rem; font-weight: 600; display:block; margin-bottom:4px;">Välj elområde (inkl. ~95 öre nät, skatt &amp; moms):</span>
                     <div class="zone-buttons" role="group" aria-label="Elområde">
                         <button type="button" class="zone-btn" onclick="selectZone('SE1', this)">SE1 (Luleå)</button>
                         <button type="button" class="zone-btn" onclick="selectZone('SE2', this)">SE2 (Sundsvall)</button>
                         <button type="button" class="zone-btn active" onclick="selectZone('SE3', this)">SE3 (Stockholm)</button>
                         <button type="button" class="zone-btn" onclick="selectZone('SE4', this)">SE4 (Malmö)</button>
                     </div>
-                    <div class="zone-buttons" role="group" aria-label="Prisunderlag" style="margin-top: 8px;">
-                        <button type="button" class="zone-btn active" onclick="selectPriceMode('annual', this)">📊 12-mån snitt (bäst för årskostnad)</button>
-                        <button type="button" class="zone-btn" onclick="selectPriceMode('today', this)">⚡ Dagens spotpris</button>
+                    <div class="zone-buttons advanced-only" role="group" aria-label="Prisunderlag" style="margin-top: 8px;">
+                        <button type="button" class="zone-btn active" id="mode-annual-btn" onclick="selectPriceMode('annual', this)">📊 12-mån snitt (bäst för årskostnad)</button>
+                        <button type="button" class="zone-btn" id="mode-today-btn" onclick="selectPriceMode('today', this)">⚡ Dagens spotpris</button>
                     </div>
                 </div>
                 <div class="spot-status" id="spot-status">
@@ -393,7 +427,11 @@
                 </select>
             </div>
 
-            <div class="grid">
+            <div id="simple-summary" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 4px;">
+                Beräknar på: <strong>1 000 W</strong> · 4 h/dygn · 7 dgr/vecka (byt till <em>Avancerad</em> för att ändra själv)
+            </div>
+
+            <div class="grid advanced-only">
                 <div class="form-group">
                     <label for="watt">Effekt (Watt)</label>
                     <input type="number" id="watt" value="1000" min="0" oninput="calculate()">
@@ -409,8 +447,8 @@
                     <input type="number" id="hours" value="4" min="0" max="24" step="0.5" oninput="calculate()">
                 </div>
                 <div class="form-group">
-                    <label for="days">Dagar per månad</label>
-                    <input type="number" id="days" value="30" min="1" max="31" oninput="calculate()">
+                    <label for="days-week">Dagar per vecka</label>
+                    <input type="number" id="days-week" value="7" min="1" max="7" step="1" oninput="calculate()">
                 </div>
             </div>
 
@@ -591,11 +629,36 @@
         return Math.round(num).toLocaleString('sv-SE') + ' kWh';
     }
 
-    function setPreset(name, watt, hours, days, btn) {
+    function setCalcMode(mode, btn) {
+        const card = document.getElementById('calc-card');
+        const simpleSummary = document.getElementById('simple-summary');
+        document.querySelectorAll('.mode-tab').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+        });
+        if (btn) {
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+        }
+
+        if (mode === 'advanced') {
+            card.classList.add('is-advanced');
+            simpleSummary.style.display = 'none';
+        } else {
+            card.classList.remove('is-advanced');
+            simpleSummary.style.display = 'block';
+            if (priceMode !== 'annual') {
+                selectPriceMode('annual', document.getElementById('mode-annual-btn'));
+            }
+        }
+    }
+
+    function setPreset(name, watt, hours, daysPerMonth, btn) {
+        const daysPerWeek = Math.min(7, Math.max(1, Math.round((daysPerMonth * 12) / 52)));
         document.getElementById('device-name').value = name;
         document.getElementById('watt').value = watt;
         document.getElementById('hours').value = hours;
-        document.getElementById('days').value = days;
+        document.getElementById('days-week').value = daysPerWeek;
         document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
         if (btn) btn.classList.add('active');
         calculate();
@@ -680,15 +743,15 @@
         const watt = parseFloat(document.getElementById('watt').value) || 0;
         const priceOre = parseFloat(document.getElementById('price').value) || 0;
         const hours = parseFloat(document.getElementById('hours').value) || 0;
-        const days = parseFloat(document.getElementById('days').value) || 0;
+        const daysWeek = Math.min(7, Math.max(0, parseFloat(document.getElementById('days-week').value) || 0));
 
         const kw = watt / 1000;
         const priceSek = priceOre / 100;
 
         const kwhHour = kw;
         const kwhDay = kw * hours;
-        const kwhMonth = kwhDay * days;
-        const kwhYear = kwhMonth * 12;
+        const kwhMonth = (kwhDay * daysWeek * 52) / 12;
+        const kwhYear = kwhDay * daysWeek * 52;
 
         const costHour = kwhHour * priceSek;
         const costDay = kwhDay * priceSek;
@@ -704,6 +767,12 @@
         document.getElementById('kwh-day').innerText = formatKWh(kwhDay);
         document.getElementById('kwh-month').innerText = formatKWh(kwhMonth);
         document.getElementById('kwh-year').innerText = formatKWh(kwhYear);
+
+        const name = document.getElementById('device-name').value.trim() || 'Vald effekt';
+        const summaryEl = document.getElementById('simple-summary');
+        if (summaryEl) {
+            summaryEl.innerHTML = `Beräknar på: <strong>${escapeHtml(name)} (${watt} W)</strong> · ${hours} h/dygn · ${daysWeek} dgr/vecka`;
+        }
     }
 
     function addDevice() {
@@ -712,14 +781,14 @@
         const watt = parseFloat(document.getElementById('watt').value) || 0;
         const priceOre = parseFloat(document.getElementById('price').value) || 0;
         const hours = parseFloat(document.getElementById('hours').value) || 0;
-        const days = parseFloat(document.getElementById('days').value) || 0;
+        const daysWeek = Math.min(7, Math.max(0, parseFloat(document.getElementById('days-week').value) || 0));
 
         if (watt <= 0) return;
 
-        const costMonth = (watt / 1000) * hours * days * (priceOre / 100);
-        const costYear = costMonth * 12;
+        const costYear = (watt / 1000) * hours * daysWeek * 52 * (priceOre / 100);
+        const costMonth = costYear / 12;
 
-        savedDevices.push({ name, watt, hours, days, costMonth, costYear });
+        savedDevices.push({ name, watt, hours, daysWeek, costMonth, costYear });
         localStorage.setItem('wattkostnad_devices', JSON.stringify(savedDevices));
         nameInput.value = '';
         renderDeviceList();
@@ -762,10 +831,11 @@
 
             const item = document.createElement('div');
             item.className = 'device-item';
+            const freqLabel = d.daysWeek ? `${d.daysWeek} dgr/vecka` : `${d.days} dagar/mån`;
             item.innerHTML = `
                 <div class="device-info">
                     <strong>${escapeHtml(d.name)}</strong>
-                    <span>${d.watt} W · ${d.hours} h/dygn · ${d.days} dagar/mån</span>
+                    <span>${d.watt} W · ${d.hours} h/dygn · ${freqLabel}</span>
                 </div>
                 <div class="device-cost">
                     <div>
