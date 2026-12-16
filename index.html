@@ -3,17 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WattKostnad – Räkna ut vad dina elprylar kostar per månad &amp; år (2026)</title>
-    <meta name="description" content="Räkna enkelt ut elförbrukning och elkostnad för dina apparater i hemmet med dagens spotpris (SE1–SE4). Se kostnad per timme, dygn, månad och år i kronor.">
+    <title>WattKostnad – Räkna ut vad dina elprylar kostar i el (2026)</title>
+    <meta name="description" content="Räkna enkelt ut elförbrukning och elkostnad för över 60 apparater i hemmet med spotpris, månadssnitt och 12-månaderssnitt (SE1–SE4). Se kostnad per timme, dygn, månad och år.">
     <meta name="robots" content="index, follow">
-    <!-- Byt ut till din riktiga domän när du publicerar -->
     <link rel="canonical" href="https://wattkostnad.se/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
 
     <!-- Open Graph / Delning i sociala medier -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="WattKostnad – Räkna ut vad dina elprylar kostar">
-    <meta property="og:description" content="Se exakt vad gamingdatorn, golvvärmen eller elbilsladdaren kostar per månad och år med aktuellt elpris.">
+    <meta property="og:site_name" content="WattKostnad">
+    <meta property="og:url" content="https://wattkostnad.se/">
+    <meta property="og:title" content="WattKostnad – Räkna ut vad dina elprylar kostar i el">
+    <meta property="og:description" content="Se exakt vad gamingdatorn, golvvärmen, bastun eller elbilsladdaren kostar per timme, dygn, månad och år i ditt elområde (SE1–SE4).">
     <meta property="og:locale" content="sv_SE">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="WattKostnad – Räkna ut vad dina elprylar kostar">
+    <meta name="twitter:description" content="Kostnadsfri svensk elkalkylator med spotpris, månadssnitt och 12-månaderssnitt för SE1–SE4.">
 
     <!-- Strukturerad data (JSON-LD) för bättre synlighet i Google -->
     <script type="application/ld+json">
@@ -21,6 +26,7 @@
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "WattKostnad",
+      "url": "https://wattkostnad.se/",
       "applicationCategory": "UtilityApplication",
       "operatingSystem": "All",
       "inLanguage": "sv",
@@ -55,10 +61,26 @@
         },
         {
           "@type": "Question",
-          "name": "Hur kan jag sänka min elkostnad snabbast?",
+          "name": "Vad kostar en gamingdator eller PlayStation 5 i el per månad?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Du kan dels jämföra elavtal för att sänka påslag och månadsavgifter, och dels flytta tung förbrukning som elbilsladdning och torktumlare till billigare timmar samt använda smarta uttag med elmätare."
+            "text": "En mellanklass gamingdator med skärm drar i snitt runt 450 W under spel, vilket vid 4 timmar om dagen kostar ungefär 80–110 kr per månad beroende på elområde. En PlayStation 5 drar ca 200 W under spel, vilket blir runt 25–35 kr per månad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Vad kostar det att bada bastu hemma?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ett vanligt bastuaggregat på 6 kW (6 000 W) som används i totalt 1,5 timme förbrukar ungefär 9 kWh. Vid ett totalt elpris på 165 öre/kWh kostar ett bastubad alltså cirka 15 kr."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hur sparar jag mest pengar på elräkningen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De två största vinsterna för de flesta hushåll är att se över sitt elavtal (undvika dyra rörliga påslag eller anvisningsavtal) samt att sänka uppvärmningen med 1–2 grader och styra elbilsladdning till natten."
           }
         }
       ]
@@ -738,6 +760,27 @@
                             <td>~275 kr</td>
                             <td>~3 297 kr</td>
                         </tr>
+                        <tr>
+                            <td>Bastuaggregat</td>
+                            <td>6 000 W</td>
+                            <td>1,5 h, 4 ggr/mån</td>
+                            <td>~59 kr</td>
+                            <td>~713 kr</td>
+                        </tr>
+                        <tr>
+                            <td>Airfryer</td>
+                            <td>1 800 W</td>
+                            <td>30 min, 20 ggr/mån</td>
+                            <td>~30 kr</td>
+                            <td>~356 kr</td>
+                        </tr>
+                        <tr>
+                            <td>Spabad utomhus (snitt)</td>
+                            <td>450 W</td>
+                            <td>24 h / dygn</td>
+                            <td>~535 kr</td>
+                            <td>~6 415 kr</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -754,8 +797,20 @@
                 <p>Många glömmer att spotpriset på elbörsen bara är en del av fakturan. Utöver själva elhandelspriset tillkommer elnätsavgift (överföring), energiskatt och 25 % moms. Därför ligger den faktiska totalkostnaden per kWh ofta ca 90–115 öre högre än själva spotpriset.</p>
             </details>
             <details>
+                <summary>Varför skiljer sig dagens spotpris från månadssnitt och årssnitt?</summary>
+                <p>Elpriset varierar kraftigt mellan årstiderna – en kall vinterdag kan spotpriset vara flera gånger högre än en blåsig sommardag. Därför använder WattKostnad i det enkla läget dagens spotpris för tim- och dygnskostnad, innevarande månads snitt för månadskostnad och 12-månaderssnitt för årskostnad.</p>
+            </details>
+            <details>
+                <summary>Vad kostar en gamingdator eller PlayStation 5 i el per månad?</summary>
+                <p>En mellanklass gamingdator med skärm drar i snitt runt 450 W under spel, vilket vid 4 timmar om dagen kostar ungefär 80–110 kr per månad beroende på elområde. En PlayStation 5 drar ca 200 W under spel, vilket blir runt 25–35 kr per månad.</p>
+            </details>
+            <details>
+                <summary>Vad kostar det att bada bastu hemma?</summary>
+                <p>Ett vanligt bastuaggregat på 6 kW (6 000 W) som värms upp och används i totalt 1,5 timme förbrukar ungefär 9 kWh. Vid ett totalt elpris på 165 öre/kWh kostar ett bastubad alltså cirka 15 kr.</p>
+            </details>
+            <details>
                 <summary>Vilket elområde tillhör jag (SE1–SE4)?</summary>
-                <p>Sverige är uppdelat i fyra elområden: <strong>SE1</strong> (Luleå/Norrbotten), <strong>SE2</strong> (Sundsvall/Mellannorrland), <strong>SE3</strong> (Stockholm/Svealand och norra Götaland) samt <strong>SE4</strong> (Malmö/Södra Sverige). Du ser ditt elområde på din elräkning.</p>
+                <p>Sverige är uppdelat i fyra elområden: <strong>SE1</strong> (Luleå/Norrbotten), <strong>SE2</strong> (Sundsvall/Mellannorrland), <strong>SE3</strong> (Stockholm/Svealand och norra Götaland) samt <strong>SE4</strong> (Malmö/Södra Sverige). Du ser ditt elområde på din elräkning eller via kartan högst upp i kalkylatorn.</p>
             </details>
             <details>
                 <summary>Hur sparar jag mest pengar på elräkningen?</summary>
