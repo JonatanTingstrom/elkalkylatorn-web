@@ -197,14 +197,14 @@
         .map-panel.open { display: block; }
         .map-layout {
             display: grid;
-            grid-template-columns: 180px 1fr;
+            grid-template-columns: 215px 1fr;
             gap: 18px;
             align-items: center;
         }
         @media (max-width: 600px) {
             .map-layout { grid-template-columns: 1fr; justify-items: center; }
         }
-        .sweden-svg { width: 165px; height: auto; display: block; }
+        .sweden-svg { width: 205px; height: auto; display: block; }
         .map-zone {
             fill: #e2e8f0;
             stroke: #ffffff;
@@ -222,6 +222,18 @@
             text-anchor: middle;
         }
         .map-label.active { fill: #ffffff; }
+        .city-dot {
+            fill: #ffffff;
+            stroke: #0f172a;
+            stroke-width: 1.5;
+            pointer-events: none;
+        }
+        .city-label {
+            font-size: 10px;
+            font-weight: 600;
+            fill: #334155;
+            pointer-events: none;
+        }
         .zone-legend { display: flex; flex-direction: column; gap: 8px; width: 100%; }
         .legend-item {
             padding: 8px 12px;
@@ -479,7 +491,7 @@
                     <button type="button" class="btn-ghost" onclick="toggleZoneMap()">Stäng ✕</button>
                 </div>
                 <div class="map-layout">
-                    <svg class="sweden-svg" viewBox="0 0 200 420" role="img" aria-label="Sveriges elområden SE1 till SE4">
+                    <svg class="sweden-svg" viewBox="-18 0 255 420" role="img" aria-label="Sveriges elområden SE1 till SE4">
                         <!-- SE1: Norrbotten -->
                         <path class="map-zone" data-zone="SE1" onclick="selectZone('SE1')" d="M126,12 L152,22 L168,58 L162,92 L132,102 L94,96 L88,68 L104,34 Z"/>
                         <text class="map-label" data-zone="SE1" x="128" y="64">SE1</text>
@@ -496,6 +508,25 @@
                         <!-- SE4: Södra Götaland & Skåne -->
                         <path class="map-zone" data-zone="SE4" onclick="selectZone('SE4')" d="M46,322 L84,316 L124,312 L120,350 L102,380 L64,404 L42,394 L46,356 Z"/>
                         <text class="map-label" data-zone="SE4" x="80" y="362">SE4</text>
+
+                        <!-- Större städer -->
+                        <circle class="city-dot" cx="161" cy="78" r="3"/>
+                        <text class="city-label" x="167" y="81">Luleå</text>
+
+                        <circle class="city-dot" cx="152" cy="124" r="3"/>
+                        <text class="city-label" x="158" y="127">Umeå</text>
+
+                        <circle class="city-dot" cx="128" cy="174" r="3"/>
+                        <text class="city-label" x="134" y="177">Sundsvall</text>
+
+                        <circle class="city-dot" cx="136" cy="262" r="3.5"/>
+                        <text class="city-label" x="143" y="265">Stockholm</text>
+
+                        <circle class="city-dot" cx="44" cy="304" r="3.5"/>
+                        <text class="city-label" x="37" y="307" text-anchor="end">Göteborg</text>
+
+                        <circle class="city-dot" cx="48" cy="392" r="3.5"/>
+                        <text class="city-label" x="41" y="395" text-anchor="end">Malmö</text>
                     </svg>
                     <div class="zone-legend">
                         <div class="legend-item" data-zone="SE1" onclick="selectZone('SE1')">
