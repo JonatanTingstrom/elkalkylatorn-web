@@ -172,6 +172,70 @@
         .is-advanced .advanced-only { display: flex; }
         .is-advanced .grid.advanced-only { display: grid; }
 
+        .map-toggle-btn {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px 0 0;
+            text-decoration: underline;
+            display: inline-block;
+        }
+        .map-panel {
+            display: none;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+        .map-panel.open { display: block; }
+        .map-layout {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 18px;
+            align-items: center;
+        }
+        @media (max-width: 600px) {
+            .map-layout { grid-template-columns: 1fr; justify-items: center; }
+        }
+        .sweden-svg { width: 165px; height: auto; display: block; }
+        .map-zone {
+            fill: #e2e8f0;
+            stroke: #ffffff;
+            stroke-width: 2;
+            cursor: pointer;
+            transition: fill 0.15s;
+        }
+        .map-zone:hover { fill: #99f6e4; }
+        .map-zone.active { fill: var(--primary); }
+        .map-label {
+            font-size: 13px;
+            font-weight: 700;
+            fill: #0f172a;
+            pointer-events: none;
+            text-anchor: middle;
+        }
+        .map-label.active { fill: #ffffff; }
+        .zone-legend { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+        .legend-item {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.15s;
+        }
+        .legend-item:hover { border-color: var(--primary); }
+        .legend-item.active {
+            border-color: var(--primary);
+            background: var(--accent-bg);
+        }
+        .legend-item strong { color: var(--primary); }
+
         .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
         .preset-btn {
             background: var(--bg);
@@ -390,11 +454,12 @@
                 <div>
                     <span style="font-size: 0.85rem; font-weight: 600; display:block; margin-bottom:4px;">Välj elområde (inkl. ~95 öre nät, skatt &amp; moms):</span>
                     <div class="zone-buttons" role="group" aria-label="Elområde">
-                        <button type="button" class="zone-btn" onclick="selectZone('SE1', this)">SE1 (Luleå)</button>
-                        <button type="button" class="zone-btn" onclick="selectZone('SE2', this)">SE2 (Sundsvall)</button>
-                        <button type="button" class="zone-btn active" onclick="selectZone('SE3', this)">SE3 (Stockholm)</button>
-                        <button type="button" class="zone-btn" onclick="selectZone('SE4', this)">SE4 (Malmö)</button>
+                        <button type="button" class="zone-btn" data-zone="SE1" onclick="selectZone('SE1', this)">SE1 (Luleå)</button>
+                        <button type="button" class="zone-btn" data-zone="SE2" onclick="selectZone('SE2', this)">SE2 (Sundsvall)</button>
+                        <button type="button" class="zone-btn active" data-zone="SE3" onclick="selectZone('SE3', this)">SE3 (Stockholm)</button>
+                        <button type="button" class="zone-btn" data-zone="SE4" onclick="selectZone('SE4', this)">SE4 (Malmö)</button>
                     </div>
+                    <button type="button" class="map-toggle-btn" onclick="toggleZoneMap()">🗺️ Vilket elområde tillhör jag? (Visa karta)</button>
                     <div class="zone-buttons advanced-only" role="group" aria-label="Prisunderlag" style="margin-top: 8px;">
                         <button type="button" class="zone-btn active" id="mode-annual-btn" onclick="selectPriceMode('annual', this)">📊 12-mån snitt (bäst för årskostnad)</button>
                         <button type="button" class="zone-btn" id="mode-today-btn" onclick="selectPriceMode('today', this)">⚡ Dagens spotpris</button>
@@ -402,6 +467,47 @@
                 </div>
                 <div class="spot-status" id="spot-status">
                     Laddar elpris...
+                </div>
+            </div>
+
+            <div class="map-panel" id="zone-map-panel" aria-label="Karta över Sveriges elområden">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <strong style="font-size:0.92rem;">Klicka på ditt elområde i kartan eller listan:</strong>
+                    <button type="button" class="btn-ghost" onclick="toggleZoneMap()">Stäng ✕</button>
+                </div>
+                <div class="map-layout">
+                    <svg class="sweden-svg" viewBox="0 0 200 420" role="img" aria-label="Sveriges elområden SE1 till SE4">
+                        <!-- SE1: Norrbotten -->
+                        <path class="map-zone" data-zone="SE1" onclick="selectZone('SE1')" d="M126,12 L152,22 L168,58 L162,92 L132,102 L94,96 L88,68 L104,34 Z"/>
+                        <text class="map-label" data-zone="SE1" x="128" y="64">SE1</text>
+
+                        <!-- SE2: Västerbotten, Jämtland, Västernorrland, Gävleborg -->
+                        <path class="map-zone" data-zone="SE2" onclick="selectZone('SE2')" d="M94,96 L132,102 L162,92 L156,128 L130,165 L120,208 L82,204 L68,162 L74,122 Z"/>
+                        <text class="map-label" data-zone="SE2" x="112" y="156">SE2</text>
+
+                        <!-- SE3: Svealand, norra Götaland + Gotland -->
+                        <path class="map-zone active" data-zone="SE3" onclick="selectZone('SE3')" d="M82,204 L120,208 L138,248 L142,278 L124,312 L84,316 L46,322 L38,284 L52,240 Z"/>
+                        <path class="map-zone active" data-zone="SE3" onclick="selectZone('SE3')" d="M148,292 L160,290 L158,318 L144,320 Z"/>
+                        <text class="map-label active" data-zone="SE3" x="92" y="268">SE3</text>
+
+                        <!-- SE4: Södra Götaland & Skåne -->
+                        <path class="map-zone" data-zone="SE4" onclick="selectZone('SE4')" d="M46,322 L84,316 L124,312 L120,350 L102,380 L64,404 L42,394 L46,356 Z"/>
+                        <text class="map-label" data-zone="SE4" x="80" y="362">SE4</text>
+                    </svg>
+                    <div class="zone-legend">
+                        <div class="legend-item" data-zone="SE1" onclick="selectZone('SE1')">
+                            <strong>SE1 – Norra Sverige:</strong> Kiruna, Luleå, Piteå, Kalix (Norrbotten)
+                        </div>
+                        <div class="legend-item" data-zone="SE2" onclick="selectZone('SE2')">
+                            <strong>SE2 – Norra Mellansverige:</strong> Umeå, Östersund, Sundsvall, Gävle
+                        </div>
+                        <div class="legend-item active" data-zone="SE3" onclick="selectZone('SE3')">
+                            <strong>SE3 – Södra Mellansverige:</strong> Stockholm, Uppsala, Karlstad, Örebro, Göteborg, Linköping, Gotland
+                        </div>
+                        <div class="legend-item" data-zone="SE4" onclick="selectZone('SE4')">
+                            <strong>SE4 – Södra Sverige:</strong> Malmö, Lund, Helsingborg, Halmstad, Växjö, Kalmar, Karlskrona
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -664,10 +770,18 @@
         calculate();
     }
 
+    function toggleZoneMap() {
+        document.getElementById('zone-map-panel').classList.toggle('open');
+    }
+
     async function selectZone(zone, btn) {
         currentZone = zone;
-        btn.parentElement.querySelectorAll('.zone-btn').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
+        document.querySelectorAll('.zone-buttons [data-zone]').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-zone') === zone);
+        });
+        document.querySelectorAll('.map-zone, .map-label, .legend-item').forEach(el => {
+            el.classList.toggle('active', el.getAttribute('data-zone') === zone);
+        });
         await loadSpotPrice(zone);
     }
 
