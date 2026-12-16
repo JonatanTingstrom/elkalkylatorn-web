@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:19:42Z",
+  "generated_at": "2026-12-16T21:03:37Z",
   "count": 62,
   "eprel_enabled": false,
   "categories": [
@@ -14,6 +14,7 @@
   "products": [
     {
       "id": "led-bulbs-10",
+      "icon": "💡",
       "name": "10 st LED-lampor (hemmet)",
       "category": "Belysning & Övrigt",
       "watt": 70,
@@ -23,6 +24,7 @@
     },
     {
       "id": "aquarium",
+      "icon": "🐠",
       "name": "Akvarium (pump + värmare + ljus)",
       "category": "Belysning & Övrigt",
       "watt": 120,
@@ -32,6 +34,7 @@
     },
     {
       "id": "vacuum-corded",
+      "icon": "🧹",
       "name": "Dammsugare (vanlig)",
       "category": "Belysning & Övrigt",
       "watt": 850,
@@ -41,6 +44,7 @@
     },
     {
       "id": "hairdryer",
+      "icon": "💨",
       "name": "Hårtork",
       "category": "Belysning & Övrigt",
       "watt": 2000,
@@ -50,6 +54,7 @@
     },
     {
       "id": "christmas-lights",
+      "icon": "🎄",
       "name": "Julbelysning / adventsstakar (LED)",
       "category": "Belysning & Övrigt",
       "watt": 30,
@@ -59,6 +64,7 @@
     },
     {
       "id": "robot-vacuum",
+      "icon": "🤖",
       "name": "Robotdammsugare (laddning)",
       "category": "Belysning & Övrigt",
       "watt": 35,
@@ -68,6 +74,7 @@
     },
     {
       "id": "iron",
+      "icon": "👔",
       "name": "Strykjärn",
       "category": "Belysning & Övrigt",
       "watt": 2200,
@@ -77,6 +84,7 @@
     },
     {
       "id": "printer-3d",
+      "icon": "🖨️",
       "name": "3D-skrivare (under utskrift)",
       "category": "Dator & Gaming",
       "watt": 150,
@@ -86,6 +94,7 @@
     },
     {
       "id": "laptop-work",
+      "icon": "💻",
       "name": "Bärbar dator + extern skärm",
       "category": "Dator & Gaming",
       "watt": 65,
@@ -95,6 +104,7 @@
     },
     {
       "id": "gaming-pc-high",
+      "icon": "🖥️",
       "name": "Gamingdator (high-end RTX + skärm)",
       "category": "Dator & Gaming",
       "watt": 700,
@@ -104,6 +114,7 @@
     },
     {
       "id": "gaming-pc-mid",
+      "icon": "🖥️",
       "name": "Gamingdator (mellanklass + skärm)",
       "category": "Dator & Gaming",
       "watt": 450,
@@ -113,6 +124,7 @@
     },
     {
       "id": "nas-server",
+      "icon": "💾",
       "name": "NAS / hemmaserver (2–4 diskar)",
       "category": "Dator & Gaming",
       "watt": 45,
@@ -122,6 +134,7 @@
     },
     {
       "id": "nintendo-switch",
+      "icon": "🕹️",
       "name": "Nintendo Switch (dockad)",
       "category": "Dator & Gaming",
       "watt": 18,
@@ -131,6 +144,7 @@
     },
     {
       "id": "ps5",
+      "icon": "🎮",
       "name": "PlayStation 5 (under spel)",
       "category": "Dator & Gaming",
       "watt": 200,
@@ -140,6 +154,7 @@
     },
     {
       "id": "router-wifi",
+      "icon": "📡",
       "name": "WiFi-router & fiberbox (alltid på)",
       "category": "Dator & Gaming",
       "watt": 18,
@@ -149,6 +164,7 @@
     },
     {
       "id": "xbox-series-x",
+      "icon": "🎮",
       "name": "Xbox Series X (under spel)",
       "category": "Dator & Gaming",
       "watt": 180,
@@ -158,6 +174,7 @@
     },
     {
       "id": "ev-charger-37",
+      "icon": "🔌",
       "name": "Elbilsladdare 1-fas (3,7 kW)",
       "category": "Elbil & Utomhus",
       "watt": 3700,
@@ -167,6 +184,7 @@
     },
     {
       "id": "ev-charger-11",
+      "icon": "⚡",
       "name": "Elbilsladdare 3-fas (11 kW)",
       "category": "Elbil & Utomhus",
       "watt": 11000,
@@ -176,6 +194,7 @@
     },
     {
       "id": "ebike-charger",
+      "icon": "🚲",
       "name": "Elcykel / elsparkcykel (laddning)",
       "category": "Elbil & Utomhus",
       "watt": 120,
@@ -185,6 +204,7 @@
     },
     {
       "id": "water-pump",
+      "icon": "🚰",
       "name": "Hydrofor / vattenpump (egen brunn)",
       "category": "Elbil & Utomhus",
       "watt": 800,
@@ -194,6 +214,7 @@
     },
     {
       "id": "pool-pump",
+      "icon": "🏊",
       "name": "Poolpump (cirkulation)",
       "category": "Elbil & Utomhus",
       "watt": 550,
@@ -203,6 +224,7 @@
     },
     {
       "id": "pool-heater",
+      "icon": "🏊",
       "name": "Poolvärmepump (sommar)",
       "category": "Elbil & Utomhus",
       "watt": 1500,
@@ -212,6 +234,7 @@
     },
     {
       "id": "robot-mower",
+      "icon": "🌱",
       "name": "Robotgräsklippare (laddning)",
       "category": "Elbil & Utomhus",
       "watt": 40,
@@ -221,6 +244,7 @@
     },
     {
       "id": "spa-bath",
+      "icon": "🛁",
       "name": "Spabad utomhus (underhållsvärme)",
       "category": "Elbil & Utomhus",
       "watt": 450,
@@ -230,6 +254,7 @@
     },
     {
       "id": "airfryer",
+      "icon": "🍟",
       "name": "Airfryer (Philips / Ninja)",
       "category": "Kök",
       "watt": 1800,
@@ -239,6 +264,7 @@
     },
     {
       "id": "toaster",
+      "icon": "🍞",
       "name": "Brödrost",
       "category": "Kök",
       "watt": 900,
@@ -248,6 +274,7 @@
     },
     {
       "id": "espresso-machine",
+      "icon": "☕",
       "name": "Espressomaskin",
       "category": "Kök",
       "watt": 1400,
@@ -257,6 +284,7 @@
     },
     {
       "id": "induction-hob",
+      "icon": "🍳",
       "name": "Induktionshäll (2 plattor)",
       "category": "Kök",
       "watt": 2800,
@@ -266,6 +294,7 @@
     },
     {
       "id": "coffee-maker",
+      "icon": "☕",
       "name": "Kaffebryggare (Moccamaster)",
       "category": "Kök",
       "watt": 1520,
@@ -275,6 +304,7 @@
     },
     {
       "id": "kitchen-fan",
+      "icon": "🌬️",
       "name": "Köksfläkt",
       "category": "Kök",
       "watt": 120,
@@ -284,6 +314,7 @@
     },
     {
       "id": "microwave",
+      "icon": "🍲",
       "name": "Mikrovågsugn",
       "category": "Kök",
       "watt": 1200,
@@ -293,6 +324,7 @@
     },
     {
       "id": "oven",
+      "icon": "🍕",
       "name": "Ugn (200 °C varmluft)",
       "category": "Kök",
       "watt": 2200,
@@ -302,6 +334,7 @@
     },
     {
       "id": "kettle",
+      "icon": "🫖",
       "name": "Vattenkokare",
       "category": "Kök",
       "watt": 2200,
@@ -311,6 +344,7 @@
     },
     {
       "id": "apple-tv",
+      "icon": "🎬",
       "name": "Apple TV / Chromecast (aktiv)",
       "category": "TV & Ljud",
       "watt": 6,
@@ -320,6 +354,7 @@
     },
     {
       "id": "qled-tv-55",
+      "icon": "📺",
       "name": "LED/QLED TV 55 tum",
       "category": "TV & Ljud",
       "watt": 95,
@@ -329,6 +364,7 @@
     },
     {
       "id": "oled-tv-65",
+      "icon": "📺",
       "name": "OLED TV 65 tum (snitt)",
       "category": "TV & Ljud",
       "watt": 140,
@@ -338,6 +374,7 @@
     },
     {
       "id": "projector",
+      "icon": "📽️",
       "name": "Projektor (hemmabio)",
       "category": "TV & Ljud",
       "watt": 260,
@@ -347,6 +384,7 @@
     },
     {
       "id": "soundbar",
+      "icon": "🔊",
       "name": "Soundbar + subwoofer (aktiv)",
       "category": "TV & Ljud",
       "watt": 45,
@@ -356,6 +394,7 @@
     },
     {
       "id": "dishwasher",
+      "icon": "🍽️",
       "name": "Diskmaskin (ekoprogram)",
       "category": "Vitvaror",
       "watt": 850,
@@ -365,6 +404,7 @@
     },
     {
       "id": "freezer-chest",
+      "icon": "🥶",
       "name": "Frysbox i garage/källare",
       "category": "Vitvaror",
       "watt": 120,
@@ -374,6 +414,7 @@
     },
     {
       "id": "fridge-freezer",
+      "icon": "❄️",
       "name": "Kyl & Frys (kombi, snitt)",
       "category": "Vitvaror",
       "watt": 150,
@@ -383,6 +424,7 @@
     },
     {
       "id": "fridge-only",
+      "icon": "🧊",
       "name": "Kylskåp (fristående, snitt)",
       "category": "Vitvaror",
       "watt": 60,
@@ -392,6 +434,7 @@
     },
     {
       "id": "drying-cabinet",
+      "icon": "👕",
       "name": "Torkskåp (vanligt)",
       "category": "Vitvaror",
       "watt": 2000,
@@ -401,6 +444,7 @@
     },
     {
       "id": "dryer-condenser",
+      "icon": "🧺",
       "name": "Torktumlare (kondenstumlare)",
       "category": "Vitvaror",
       "watt": 2500,
@@ -410,6 +454,7 @@
     },
     {
       "id": "dryer-heatpump",
+      "icon": "🧺",
       "name": "Torktumlare (värmepump)",
       "category": "Vitvaror",
       "watt": 900,
@@ -419,6 +464,7 @@
     },
     {
       "id": "washer",
+      "icon": "🫧",
       "name": "Tvättmaskin (60 °C tvätt)",
       "category": "Vitvaror",
       "watt": 1100,
@@ -428,6 +474,7 @@
     },
     {
       "id": "wine-cooler",
+      "icon": "🍷",
       "name": "Vinkyl (snitt)",
       "category": "Vitvaror",
       "watt": 75,
@@ -437,6 +484,7 @@
     },
     {
       "id": "dehumidifier",
+      "icon": "💧",
       "name": "Avfuktare i källare/tvättstuga",
       "category": "Värme & Klimat",
       "watt": 350,
@@ -446,6 +494,7 @@
     },
     {
       "id": "sauna-6kw",
+      "icon": "🧖",
       "name": "Bastuaggregat (6 kW)",
       "category": "Värme & Klimat",
       "watt": 6000,
@@ -455,6 +504,7 @@
     },
     {
       "id": "sauna-8kw",
+      "icon": "🧖",
       "name": "Bastuaggregat (8 kW)",
       "category": "Värme & Klimat",
       "watt": 8000,
@@ -464,6 +514,7 @@
     },
     {
       "id": "heatpump-ground",
+      "icon": "🌡️",
       "name": "Bergvärmepump (snittdrift)",
       "category": "Värme & Klimat",
       "watt": 1800,
@@ -473,6 +524,7 @@
     },
     {
       "id": "floor-fan",
+      "icon": "🌀",
       "name": "Golvfläkt (sommar)",
       "category": "Värme & Klimat",
       "watt": 45,
@@ -482,6 +534,7 @@
     },
     {
       "id": "floor-heating-bath",
+      "icon": "♨️",
       "name": "Golvvärme badrum (snitt)",
       "category": "Värme & Klimat",
       "watt": 600,
@@ -491,6 +544,7 @@
     },
     {
       "id": "towel-dryer",
+      "icon": "🧣",
       "name": "Handdukstork (el)",
       "category": "Värme & Klimat",
       "watt": 80,
@@ -500,6 +554,7 @@
     },
     {
       "id": "infra-heater",
+      "icon": "☀️",
       "name": "Infravärmare (altan/uterum)",
       "category": "Värme & Klimat",
       "watt": 2000,
@@ -509,6 +564,7 @@
     },
     {
       "id": "car-heater",
+      "icon": "🔥",
       "name": "Kupévärmare + motorvärmare",
       "category": "Värme & Klimat",
       "watt": 1800,
@@ -518,6 +574,7 @@
     },
     {
       "id": "heatpump-air",
+      "icon": "🌡️",
       "name": "Luft-luftvärmepump (vinterdrift)",
       "category": "Värme & Klimat",
       "watt": 1100,
@@ -527,6 +584,7 @@
     },
     {
       "id": "air-purifier",
+      "icon": "🍃",
       "name": "Luftrenare (dygnet runt)",
       "category": "Värme & Klimat",
       "watt": 25,
@@ -536,6 +594,7 @@
     },
     {
       "id": "oil-radiator",
+      "icon": "🔥",
       "name": "Oljefyllt elelement (term. snitt)",
       "category": "Värme & Klimat",
       "watt": 1000,
@@ -545,6 +604,7 @@
     },
     {
       "id": "ac-portable",
+      "icon": "❄️",
       "name": "Portabel AC (sommar)",
       "category": "Värme & Klimat",
       "watt": 1100,
@@ -554,6 +614,7 @@
     },
     {
       "id": "water-heater",
+      "icon": "🚿",
       "name": "Varmvattenberedare (snitt/dygn)",
       "category": "Värme & Klimat",
       "watt": 450,
@@ -563,6 +624,7 @@
     },
     {
       "id": "fan-heater",
+      "icon": "🔥",
       "name": "Värmefläkt (portabel)",
       "category": "Värme & Klimat",
       "watt": 2000,

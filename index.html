@@ -1174,7 +1174,7 @@
         filtered.forEach(p => {
             const opt = document.createElement('option');
             opt.value = p.id;
-            opt.textContent = `${p.name} (${p.watt} W)`;
+            opt.textContent = `${p.icon || '⚡'} ${p.name} (${p.watt} W)`;
             if (p.id === activeProductId) opt.selected = true;
             select.appendChild(opt);
         });
@@ -1196,10 +1196,12 @@
 
         top10.forEach(p => {
             const meta = POPULAR_META[p.id];
+            const icon = p.icon || (meta ? meta.icon : '⚡');
+            const label = meta ? meta.label : p.name;
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'preset-btn' + (activeProductId === p.id ? ' active' : '');
-            btn.textContent = meta ? `${meta.icon} ${meta.label} (${p.watt}W)` : `${p.name} (${p.watt}W)`;
+            btn.textContent = `${icon} ${label} (${p.watt}W)`;
             btn.onclick = () => {
                 activeProductId = p.id;
                 document.getElementById('product-select').value = p.id;
