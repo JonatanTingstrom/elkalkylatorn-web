@@ -745,7 +745,9 @@
     const EXTRA_COSTS_ORE = 95;
     const FALLBACK_TOTAL_PRICES = { SE1: 125, SE2: 125, SE3: 165, SE4: 195 };
     let currentZone = 'SE3';
+    let calcMode = 'simple';
     let priceMode = 'annual';
+    let zonePrices = { spotTotalOre: 165, monthTotalOre: 165, yearTotalOre: 165 };
     let cachedStaticPrices = null;
     let savedDevices = JSON.parse(localStorage.getItem('wattkostnad_devices') || '[]');
 
@@ -760,6 +762,7 @@
     }
 
     function setCalcMode(mode, btn) {
+        calcMode = mode;
         const card = document.getElementById('calc-card');
         const simpleSummary = document.getElementById('simple-summary');
         document.querySelectorAll('.mode-tab').forEach(b => {
@@ -774,12 +777,11 @@
         if (mode === 'advanced') {
             card.classList.add('is-advanced');
             simpleSummary.style.display = 'none';
+            loadSpotPrice(currentZone);
         } else {
             card.classList.remove('is-advanced');
             simpleSummary.style.display = 'block';
-            if (priceMode !== 'annual') {
-                selectPriceMode('annual', document.getElementById('mode-annual-btn'));
-            }
+            loadSpotPrice(currentZone);
         }
     }
 
@@ -830,17 +832,28 @@
             }
             if (cachedStaticPrices && cachedStaticPrices.zones && cachedStaticPrices.zones[zone]) {
                 const z = cachedStaticPrices.zones[zone];
-                if (priceMode === 'annual' && typeof z.annual_avg_spot_ore === 'number') {
-                    const totalOre = z.annual_avg_spot_ore + EXTRA_COSTS_ORE;
-                    document.getElementById('price').value = totalOre;
-                    statusEl.innerHTML = `12-mån snittspot (${zone}): <strong>${z.annual_avg_spot_ore} öre</strong><br><span style="font-size:0.78rem;">Idag: ${z.avg_spot_ore} öre · + ~${EXTRA_COSTS_ORE} öre nät/skatt</span>`;
-                    calculate();
-                    return;
+                const spotOre = z.avg_spot_ore;
+                const monthOre = typeof z.current_month_avg_spot_ore === 'number' ? z.current_month_avg_spot_ore : spotOre;
+                const yearOre = typeof z.annual_avg_spot_ore === 'number' ? z.annual_avg_spot_ore : spotOre;
+
+                zonePrices = {
+                    spotTotalOre: spotOre + EXTRA_COSTS_ORE,
+                    monthTotalOre: monthOre + EXTRA_COSTS_ORE,
+                    yearTotalOre: yearOre + EXTRA_COSTS_ORE
+                };
+
+                document.getElementById('price').value = priceMode === 'today' ? zonePrices.spotTotalOre : zonePrices.yearTotalOre;
+
+                if (calcMode === 'simple') {
+                    statusEl.innerHTML = `Spot idag (${zone}): <strong>${spotOre} öre</strong><br><span style="font-size:0.78rem;">Månad: ${monthOre} öre · 12-mån: ${yearOre} öre (+ ~${EXTRA_COSTS_ORE} öre nät/skatt)</span>`;
+                } else if (priceMode === 'today') {
+                    statusEl.innerHTML = `Dagens snittspot (${zone}): <strong>${spotOre} öre</strong><br><span style="font-size:0.78rem;">12-mån snitt: ${yearOre} öre · + ~${EXTRA_COSTS_ORE} öre nät/skatt</span>`;
+                } else {
+                    statusEl.innerHTML = `12-mån snittspot (${zone}): <strong>${yearOre} öre</strong><br><span style="font-size:0.78rem;">Idag: ${spotOre} öre · + ~${EXTRA_COSTS_ORE} öre nät/skatt</span>`;
                 }
-                if (priceMode === 'today' && cachedStaticPrices.date === todayStr) {
-                    const totalOre = z.avg_spot_ore + EXTRA_COSTS_ORE;
-                    document.getElementById('price').value = totalOre;
-                    statusEl.innerHTML = `Dagens snittspot (${zone}): <strong>${z.avg_spot_ore} öre</strong><br><span style="font-size:0.78rem;">12-mån snitt: ${z.annual_avg_spot_ore} öre · + ~${EXTRA_COSTS_ORE} öre nät/skatt</span>`;
+
+                // Om data/prices.json är från idag behöver vi inte anropa live-API
+                if (cachedStaticPrices.date === todayStr) {
                     calculate();
                     return;
                 }
@@ -849,7 +862,7 @@
             // Faller vidare till live-API
         }
 
-        // 2. Fallback: hämta direkt från elprisetjustnu.se
+        // 2. Fallback: hämta dagens spotpris direkt från elprisetjustnu.se
         const now = new Date();
         const year = now.getFullYear();
         const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -864,13 +877,18 @@
 
             const avgSek = data.reduce((sum, item) => sum + item.SEK_per_kWh, 0) / data.length;
             const spotOre = Math.round(avgSek * 100);
-            const totalOre = spotOre + EXTRA_COSTS_ORE;
+            zonePrices.spotTotalOre = spotOre + EXTRA_COSTS_ORE;
+            if (!cachedStaticPrices) {
+                zonePrices.monthTotalOre = zonePrices.spotTotalOre;
+                zonePrices.yearTotalOre = zonePrices.spotTotalOre;
+            }
 
-            document.getElementById('price').value = totalOre;
+            document.getElementById('price').value = priceMode === 'today' ? zonePrices.spotTotalOre : zonePrices.yearTotalOre;
             statusEl.innerHTML = `Dagens snittspot (${zone}): <strong>${spotOre} öre</strong> (+ ~${EXTRA_COSTS_ORE} öre nät/skatt)`;
             calculate();
         } catch (err) {
             const fallback = FALLBACK_TOTAL_PRICES[zone] || 165;
+            zonePrices = { spotTotalOre: fallback, monthTotalOre: fallback, yearTotalOre: fallback };
             document.getElementById('price').value = fallback;
             statusEl.innerHTML = `Visar riktvärde för ${zone}: <strong>${fallback} öre/kWh</strong>`;
             calculate();
@@ -884,17 +902,19 @@
         const daysWeek = Math.min(7, Math.max(0, parseFloat(document.getElementById('days-week').value) || 0));
 
         const kw = watt / 1000;
-        const priceSek = priceOre / 100;
-
         const kwhHour = kw;
         const kwhDay = kw * hours;
         const kwhMonth = (kwhDay * daysWeek * 52) / 12;
         const kwhYear = kwhDay * daysWeek * 52;
 
-        const costHour = kwhHour * priceSek;
-        const costDay = kwhDay * priceSek;
-        const costMonth = kwhMonth * priceSek;
-        const costYear = kwhYear * priceSek;
+        const hourSek = (calcMode === 'simple' ? zonePrices.spotTotalOre : priceOre) / 100;
+        const monthSek = (calcMode === 'simple' ? zonePrices.monthTotalOre : priceOre) / 100;
+        const yearSek = (calcMode === 'simple' ? zonePrices.yearTotalOre : priceOre) / 100;
+
+        const costHour = kwhHour * hourSek;
+        const costDay = kwhDay * hourSek;
+        const costMonth = kwhMonth * monthSek;
+        const costYear = kwhYear * yearSek;
 
         document.getElementById('res-hour').innerText = formatSEK(costHour);
         document.getElementById('res-day').innerText = formatSEK(costDay);
