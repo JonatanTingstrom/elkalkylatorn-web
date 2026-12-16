@@ -545,8 +545,13 @@
                 </div>
             </div>
 
-            <label for="product-search" style="display:block; margin-bottom:6px;">Välj pryl (skriv för att filtrera):</label>
-            <input type="text" id="product-search" placeholder="Sök t.ex. gamingdator, bastu, airfryer, poolpump, PS5..." aria-label="Filtrera prylar" oninput="renderProductButtons()" style="margin-bottom: 12px;">
+            <label for="product-search" style="display:block; margin-bottom:6px;">Välj pryl (filtrera i textrutan för både lista och snabbval):</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+                <input type="text" id="product-search" placeholder="Filtrera t.ex. värme, dator, bastu, TV..." aria-label="Filtrera prylar" oninput="filterAllProducts()">
+                <select id="product-select" aria-label="Välj produkt i lista" onchange="selectCatalogProduct()">
+                    <option value="">Välj produkt i lista...</option>
+                </select>
+            </div>
             <div class="presets" id="preset-buttons"></div>
 
             <div id="simple-summary" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 4px;">
@@ -988,62 +993,92 @@
     }
 
     const POPULAR_PRESETS = [
-        { id: 'gaming-pc-mid', icon: '🖥️', label: 'Gamingdator', name: 'Gamingdator (mellanklass + skärm)', watt: 450, hours: 4, days: 30 },
-        { id: 'fridge-freezer', icon: '❄️', label: 'Kyl & Frys', name: 'Kyl & Frys (kombi, snitt)', watt: 150, hours: 24, days: 30 },
-        { id: 'floor-heating-bath', icon: '♨️', label: 'Golvvärme', name: 'Golvvärme badrum (snitt)', watt: 600, hours: 8, days: 30 },
-        { id: 'dryer-heatpump', icon: '🧺', label: 'Torktumlare', name: 'Torktumlare (värmepump)', watt: 900, hours: 1.5, days: 12 },
-        { id: 'ev-charger-37', icon: '🔌', label: 'Elbilsladdare', name: 'Elbilsladdare 1-fas (3,7 kW)', watt: 3700, hours: 3, days: 15 },
-        { id: 'airfryer', icon: '🍟', label: 'Airfryer', name: 'Airfryer (Philips / Ninja)', watt: 1800, hours: 0.5, days: 20 }
+        { id: 'gaming-pc-mid', icon: '🖥️', label: 'Gamingdator', name: 'Gamingdator (mellanklass + skärm)', category: 'Dator & Gaming', watt: 450, hours: 4, days: 30 },
+        { id: 'fridge-freezer', icon: '❄️', label: 'Kyl & Frys', name: 'Kyl & Frys (kombi, snitt)', category: 'Vitvaror', watt: 150, hours: 24, days: 30 },
+        { id: 'floor-heating-bath', icon: '♨️', label: 'Golvvärme', name: 'Golvvärme badrum (snitt)', category: 'Värme & Klimat', watt: 600, hours: 8, days: 30 },
+        { id: 'dryer-heatpump', icon: '🧺', label: 'Torktumlare', name: 'Torktumlare (värmepump)', category: 'Vitvaror', watt: 900, hours: 1.5, days: 12 },
+        { id: 'ev-charger-37', icon: '🔌', label: 'Elbilsladdare', name: 'Elbilsladdare 1-fas (3,7 kW)', category: 'Elbil & Utomhus', watt: 3700, hours: 3, days: 15 },
+        { id: 'airfryer', icon: '🍟', label: 'Airfryer', name: 'Airfryer (Philips / Ninja)', category: 'Kök', watt: 1800, hours: 0.5, days: 20 },
+        { id: 'ps5', icon: '🎮', label: 'PlayStation 5', name: 'PlayStation 5 (under spel)', category: 'Dator & Gaming', watt: 200, hours: 2.5, days: 30 },
+        { id: 'sauna-6kw', icon: '🧖', label: 'Bastuaggregat', name: 'Bastuaggregat (6 kW)', category: 'Värme & Klimat', watt: 6000, hours: 1.5, days: 4 },
+        { id: 'oled-tv-65', icon: '📺', label: 'OLED TV 65"', name: 'OLED TV 65 tum (snitt)', category: 'TV & Ljud', watt: 140, hours: 4, days: 30 },
+        { id: 'car-heater', icon: '🔥', label: 'Kupévärmare', name: 'Kupévärmare + motorvärmare', category: 'Värme & Klimat', watt: 1800, hours: 1.5, days: 20 }
     ];
+    const POPULAR_META = Object.fromEntries(POPULAR_PRESETS.map((p, i) => [p.id, { rank: i, icon: p.icon, label: p.label }]));
     let catalogProducts = [];
     let activeProductId = null;
 
     async function loadProductCatalog() {
-        renderProductButtons();
+        filterAllProducts();
         try {
             const res = await fetch('data/products.json', { cache: 'no-cache' });
             if (!res.ok) return;
             const data = await res.json();
             catalogProducts = Array.isArray(data.products) ? data.products : [];
-            renderProductButtons();
+            filterAllProducts();
         } catch (_) {
             // Faller tillbaka på POPULAR_PRESETS
         }
     }
 
-    function renderProductButtons() {
-        const container = document.getElementById('preset-buttons');
+    function filterAllProducts() {
         const query = document.getElementById('product-search').value.trim().toLowerCase();
+        const pool = catalogProducts.length > 0 ? catalogProducts : POPULAR_PRESETS;
+        const filtered = pool.filter(p =>
+            !query ||
+            p.name.toLowerCase().includes(query) ||
+            (p.category && p.category.toLowerCase().includes(query))
+        );
+
+        // 1. Uppdatera dropdown med alla matchande produkter
+        const select = document.getElementById('product-select');
+        select.innerHTML = `<option value="">Välj produkt (${filtered.length} st)...</option>`;
+        filtered.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.id;
+            opt.textContent = `${p.name} (${p.watt} W)`;
+            if (p.id === activeProductId) opt.selected = true;
+            select.appendChild(opt);
+        });
+
+        // 2. Sortera efter popularitet och visa topp 10 som snabbvalsknappar
+        const top10 = [...filtered].sort((a, b) => {
+            const rankA = POPULAR_META[a.id] ? POPULAR_META[a.id].rank : 999;
+            const rankB = POPULAR_META[b.id] ? POPULAR_META[b.id].rank : 999;
+            return rankA - rankB;
+        }).slice(0, 10);
+
+        const container = document.getElementById('preset-buttons');
         container.innerHTML = '';
 
-        let items = [];
-        if (!query) {
-            items = POPULAR_PRESETS;
-        } else {
-            const pool = catalogProducts.length > 0 ? catalogProducts : POPULAR_PRESETS;
-            items = pool.filter(p =>
-                p.name.toLowerCase().includes(query) ||
-                (p.category && p.category.toLowerCase().includes(query))
-            ).slice(0, 12);
-        }
-
-        if (items.length === 0) {
+        if (top10.length === 0) {
             container.innerHTML = '<span style="font-size:0.88rem; color:var(--muted);">Inga prylar matchade din sökning.</span>';
             return;
         }
 
-        items.forEach(p => {
+        top10.forEach(p => {
+            const meta = POPULAR_META[p.id];
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'preset-btn' + (activeProductId === p.id ? ' active' : '');
-            const displayLabel = p.icon ? `${p.icon} ${p.label} (${p.watt}W)` : `${p.name} (${p.watt}W)`;
-            btn.textContent = displayLabel;
+            btn.textContent = meta ? `${meta.icon} ${meta.label} (${p.watt}W)` : `${p.name} (${p.watt}W)`;
             btn.onclick = () => {
                 activeProductId = p.id;
+                document.getElementById('product-select').value = p.id;
                 setPreset(p.name, p.watt, p.hours, p.days, btn);
             };
             container.appendChild(btn);
         });
+    }
+
+    function selectCatalogProduct() {
+        const id = document.getElementById('product-select').value;
+        const pool = catalogProducts.length > 0 ? catalogProducts : POPULAR_PRESETS;
+        const product = pool.find(p => p.id === id);
+        if (!product) return;
+        activeProductId = product.id;
+        setPreset(product.name, product.watt, product.hours, product.days, null);
+        filterAllProducts();
     }
 
     renderDeviceList();
