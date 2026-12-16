@@ -168,9 +168,12 @@
             color: var(--primary);
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
-        .advanced-only { display: none; }
-        .is-advanced .advanced-only { display: flex; }
-        .is-advanced .grid.advanced-only { display: grid; }
+        .advanced-only { display: none !important; }
+        .is-advanced .advanced-only { display: flex !important; }
+        .is-advanced label.advanced-only { display: block !important; }
+        .is-advanced .preset-btn.advanced-only { display: inline-block !important; }
+        .is-advanced .grid.advanced-only,
+        .is-advanced .product-picker.advanced-only { display: grid !important; }
 
         .map-toggle-btn {
             background: transparent;
@@ -511,19 +514,19 @@
                 </div>
             </div>
 
-            <label style="display:block; margin-bottom:8px;">Snabbval (klicka för att fylla i):</label>
+            <label style="display:block; margin-bottom:8px;">Välj pryl:</label>
             <div class="presets">
                 <button type="button" class="preset-btn" onclick="setPreset('Gamingdator', 450, 4, 30, this)">🖥️ Gamingdator (450W)</button>
-                <button type="button" class="preset-btn" onclick="setPreset('Kupévärmare', 2000, 1.5, 30, this)">🔥 Kupévärmare (2000W)</button>
                 <button type="button" class="preset-btn" onclick="setPreset('Kyl & Frys', 150, 24, 30, this)">❄️ Kyl &amp; Frys (150W)</button>
-                <button type="button" class="preset-btn" onclick="setPreset('Elbilsladdare', 3700, 3, 15, this)">🔌 Elbilsladdare (3.7 kW)</button>
                 <button type="button" class="preset-btn" onclick="setPreset('Golvvärme', 1200, 6, 30, this)">♨️ Golvvärme (1200W)</button>
                 <button type="button" class="preset-btn" onclick="setPreset('Torktumlare', 2500, 1, 12, this)">🧺 Torktumlare (2500W)</button>
-                <button type="button" class="preset-btn" onclick="setPreset('TV 65&quot; OLED', 140, 4, 30, this)">📺 TV (140W)</button>
+                <button type="button" class="preset-btn" onclick="setPreset('Elbilsladdare', 3700, 3, 15, this)">🔌 Elbilsladdare (3.7 kW)</button>
+                <button type="button" class="preset-btn advanced-only" onclick="setPreset('Kupévärmare', 2000, 1.5, 30, this)">🔥 Kupévärmare (2000W)</button>
+                <button type="button" class="preset-btn advanced-only" onclick="setPreset('TV 65&quot; OLED', 140, 4, 30, this)">📺 TV (140W)</button>
             </div>
 
-            <label style="display:block; margin-bottom:8px;">Eller välj från produktdatabasen:</label>
-            <div class="product-picker">
+            <label class="advanced-only" style="margin-bottom:8px;">Eller välj från produktdatabasen:</label>
+            <div class="product-picker advanced-only">
                 <select id="product-category" aria-label="Filtrera kategori" onchange="filterProducts()">
                     <option value="">Alla kategorier</option>
                 </select>
@@ -581,7 +584,7 @@
                 </div>
             </div>
 
-            <div class="add-row">
+            <div class="add-row advanced-only">
                 <input type="text" id="device-name" placeholder="Namn på pryl (t.ex. Gamingdator)" style="flex: 1; min-width: 180px;">
                 <button type="button" class="btn-primary" onclick="addDevice()">+ Lägg till i min lista</button>
             </div>
