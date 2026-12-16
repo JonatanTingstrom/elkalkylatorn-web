@@ -545,27 +545,9 @@
                 </div>
             </div>
 
-            <label style="display:block; margin-bottom:8px;">Välj pryl:</label>
-            <div class="presets">
-                <button type="button" class="preset-btn" onclick="setPreset('Gamingdator', 450, 4, 30, this)">🖥️ Gamingdator (450W)</button>
-                <button type="button" class="preset-btn" onclick="setPreset('Kyl & Frys', 150, 24, 30, this)">❄️ Kyl &amp; Frys (150W)</button>
-                <button type="button" class="preset-btn" onclick="setPreset('Golvvärme', 1200, 6, 30, this)">♨️ Golvvärme (1200W)</button>
-                <button type="button" class="preset-btn" onclick="setPreset('Torktumlare', 2500, 1, 12, this)">🧺 Torktumlare (2500W)</button>
-                <button type="button" class="preset-btn" onclick="setPreset('Elbilsladdare', 3700, 3, 15, this)">🔌 Elbilsladdare (3.7 kW)</button>
-                <button type="button" class="preset-btn advanced-only" onclick="setPreset('Kupévärmare', 2000, 1.5, 30, this)">🔥 Kupévärmare (2000W)</button>
-                <button type="button" class="preset-btn advanced-only" onclick="setPreset('TV 65&quot; OLED', 140, 4, 30, this)">📺 TV (140W)</button>
-            </div>
-
-            <label class="advanced-only" style="margin-bottom:8px;">Eller välj från produktdatabasen:</label>
-            <div class="product-picker advanced-only">
-                <select id="product-category" aria-label="Filtrera kategori" onchange="filterProducts()">
-                    <option value="">Alla kategorier</option>
-                </select>
-                <input type="text" id="product-search" placeholder="Sök pryl (t.ex. PS5, airfryer)..." aria-label="Sök produkt" oninput="filterProducts()">
-                <select id="product-select" aria-label="Välj produkt" onchange="selectCatalogProduct()">
-                    <option value="">Välj produkt...</option>
-                </select>
-            </div>
+            <label for="product-search" style="display:block; margin-bottom:6px;">Välj pryl (skriv för att filtrera):</label>
+            <input type="text" id="product-search" placeholder="Sök t.ex. gamingdator, bastu, airfryer, poolpump, PS5..." aria-label="Filtrera prylar" oninput="renderProductButtons()" style="margin-bottom: 12px;">
+            <div class="presets" id="preset-buttons"></div>
 
             <div id="simple-summary" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 4px;">
                 Beräknar på: <strong>1 000 W</strong> · 4 h/dygn · 7 dgr/vecka (byt till <em>Avancerad</em> för att ändra själv)
@@ -1005,53 +987,63 @@
         })[m]);
     }
 
+    const POPULAR_PRESETS = [
+        { id: 'gaming-pc-mid', icon: '🖥️', label: 'Gamingdator', name: 'Gamingdator (mellanklass + skärm)', watt: 450, hours: 4, days: 30 },
+        { id: 'fridge-freezer', icon: '❄️', label: 'Kyl & Frys', name: 'Kyl & Frys (kombi, snitt)', watt: 150, hours: 24, days: 30 },
+        { id: 'floor-heating-bath', icon: '♨️', label: 'Golvvärme', name: 'Golvvärme badrum (snitt)', watt: 600, hours: 8, days: 30 },
+        { id: 'dryer-heatpump', icon: '🧺', label: 'Torktumlare', name: 'Torktumlare (värmepump)', watt: 900, hours: 1.5, days: 12 },
+        { id: 'ev-charger-37', icon: '🔌', label: 'Elbilsladdare', name: 'Elbilsladdare 1-fas (3,7 kW)', watt: 3700, hours: 3, days: 15 },
+        { id: 'airfryer', icon: '🍟', label: 'Airfryer', name: 'Airfryer (Philips / Ninja)', watt: 1800, hours: 0.5, days: 20 }
+    ];
     let catalogProducts = [];
+    let activeProductId = null;
 
     async function loadProductCatalog() {
+        renderProductButtons();
         try {
             const res = await fetch('data/products.json', { cache: 'no-cache' });
             if (!res.ok) return;
             const data = await res.json();
             catalogProducts = Array.isArray(data.products) ? data.products : [];
-
-            const catSelect = document.getElementById('product-category');
-            (data.categories || []).forEach(cat => {
-                const opt = document.createElement('option');
-                opt.value = cat;
-                opt.textContent = cat;
-                catSelect.appendChild(opt);
-            });
-            filterProducts();
+            renderProductButtons();
         } catch (_) {
-            // Produktdatabas är valfri om den inte laddas
+            // Faller tillbaka på POPULAR_PRESETS
         }
     }
 
-    function filterProducts() {
-        const cat = document.getElementById('product-category').value;
+    function renderProductButtons() {
+        const container = document.getElementById('preset-buttons');
         const query = document.getElementById('product-search').value.trim().toLowerCase();
-        const select = document.getElementById('product-select');
+        container.innerHTML = '';
 
-        const filtered = catalogProducts.filter(p => {
-            const matchesCat = !cat || p.category === cat;
-            const matchesQuery = !query || p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
-            return matchesCat && matchesQuery;
+        let items = [];
+        if (!query) {
+            items = POPULAR_PRESETS;
+        } else {
+            const pool = catalogProducts.length > 0 ? catalogProducts : POPULAR_PRESETS;
+            items = pool.filter(p =>
+                p.name.toLowerCase().includes(query) ||
+                (p.category && p.category.toLowerCase().includes(query))
+            ).slice(0, 12);
+        }
+
+        if (items.length === 0) {
+            container.innerHTML = '<span style="font-size:0.88rem; color:var(--muted);">Inga prylar matchade din sökning.</span>';
+            return;
+        }
+
+        items.forEach(p => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'preset-btn' + (activeProductId === p.id ? ' active' : '');
+            const displayLabel = p.icon ? `${p.icon} ${p.label} (${p.watt}W)` : `${p.name} (${p.watt}W)`;
+            btn.textContent = displayLabel;
+            btn.onclick = () => {
+                activeProductId = p.id;
+                setPreset(p.name, p.watt, p.hours, p.days, btn);
+            };
+            container.appendChild(btn);
         });
-
-        select.innerHTML = `<option value="">Välj produkt (${filtered.length} st)...</option>`;
-        filtered.forEach(p => {
-            const opt = document.createElement('option');
-            opt.value = p.id;
-            opt.textContent = `${p.name} (${p.watt} W)`;
-            select.appendChild(opt);
-        });
-    }
-
-    function selectCatalogProduct() {
-        const id = document.getElementById('product-select').value;
-        const product = catalogProducts.find(p => p.id === id);
-        if (!product) return;
-        setPreset(product.name, product.watt, product.hours, product.days, null);
     }
 
     renderDeviceList();
