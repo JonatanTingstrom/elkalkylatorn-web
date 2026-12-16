@@ -545,9 +545,12 @@
                 </div>
             </div>
 
-            <label for="product-search" style="display:block; margin-bottom:6px;">Välj pryl (filtrera i textrutan för både lista och snabbval):</label>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+            <label for="product-search" style="display:block; margin-bottom:6px;">Välj pryl (filtrera på text och kategori för både lista och snabbval):</label>
+            <div class="product-picker" style="margin-bottom: 12px;">
                 <input type="text" id="product-search" placeholder="Filtrera t.ex. värme, dator, bastu, TV..." aria-label="Filtrera prylar" oninput="filterAllProducts()">
+                <select id="product-category" aria-label="Filtrera kategori" onchange="filterAllProducts()">
+                    <option value="">Alla kategorier</option>
+                </select>
                 <select id="product-select" aria-label="Välj produkt i lista" onchange="selectCatalogProduct()">
                     <option value="">Välj produkt i lista...</option>
                 </select>
@@ -1015,6 +1018,14 @@
             if (!res.ok) return;
             const data = await res.json();
             catalogProducts = Array.isArray(data.products) ? data.products : [];
+
+            const catSelect = document.getElementById('product-category');
+            (data.categories || []).forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat;
+                opt.textContent = cat;
+                catSelect.appendChild(opt);
+            });
             filterAllProducts();
         } catch (_) {
             // Faller tillbaka på POPULAR_PRESETS
@@ -1022,13 +1033,14 @@
     }
 
     function filterAllProducts() {
+        const cat = document.getElementById('product-category').value;
         const query = document.getElementById('product-search').value.trim().toLowerCase();
         const pool = catalogProducts.length > 0 ? catalogProducts : POPULAR_PRESETS;
-        const filtered = pool.filter(p =>
-            !query ||
-            p.name.toLowerCase().includes(query) ||
-            (p.category && p.category.toLowerCase().includes(query))
-        );
+        const filtered = pool.filter(p => {
+            const matchesCat = !cat || p.category === cat;
+            const matchesQuery = !query || p.name.toLowerCase().includes(query) || (p.category && p.category.toLowerCase().includes(query));
+            return matchesCat && matchesQuery;
+        });
 
         // 1. Uppdatera dropdown med alla matchande produkter
         const select = document.getElementById('product-select');
