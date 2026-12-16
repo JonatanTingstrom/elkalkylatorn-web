@@ -170,10 +170,22 @@
         }
         .advanced-only { display: none !important; }
         .is-advanced .advanced-only { display: flex !important; }
-        .is-advanced label.advanced-only { display: block !important; }
+        .is-advanced label.advanced-only,
+        .is-advanced select.advanced-only { display: block !important; }
         .is-advanced .preset-btn.advanced-only { display: inline-block !important; }
         .is-advanced .grid.advanced-only,
         .is-advanced .product-picker.advanced-only { display: grid !important; }
+
+        .res-price-src {
+            margin-top: 8px;
+            padding: 4px 6px;
+            font-size: 0.78rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            color: var(--text);
+            width: 100%;
+        }
 
         .map-toggle-btn {
             background: transparent;
@@ -475,10 +487,6 @@
                         <button type="button" class="zone-btn" data-zone="SE4" onclick="selectZone('SE4', this)">SE4 (Malmö)</button>
                     </div>
                     <button type="button" class="map-toggle-btn" onclick="toggleZoneMap()">🗺️ Vilket elområde tillhör jag? (Visa karta)</button>
-                    <div class="zone-buttons advanced-only" role="group" aria-label="Prisunderlag" style="margin-top: 8px;">
-                        <button type="button" class="zone-btn active" id="mode-annual-btn" onclick="selectPriceMode('annual', this)">📊 12-mån snitt (bäst för årskostnad)</button>
-                        <button type="button" class="zone-btn" id="mode-today-btn" onclick="selectPriceMode('today', this)">⚡ Dagens spotpris</button>
-                    </div>
                 </div>
                 <div class="spot-status" id="spot-status">
                     Laddar elpris...
@@ -568,9 +576,9 @@
                     <span class="hint">1 kW = 1000 Watt. Står ofta på apparatens etikett.</span>
                 </div>
                 <div class="form-group">
-                    <label for="price">Totalt elpris (öre/kWh)</label>
-                    <input type="number" id="price" value="165" min="0" oninput="calculate()">
-                    <span class="hint">Inkl. elhandel, elnät, energiskatt &amp; moms (ofta 130–230 öre).</span>
+                    <label for="price">Eget elpris (öre/kWh)</label>
+                    <input type="number" id="price" value="165" min="0" oninput="onManualPriceInput()">
+                    <span class="hint">Inkl. elhandel, elnät, energiskatt &amp; moms. Används när "Eget elpris" är valt nedan.</span>
                 </div>
                 <div class="form-group">
                     <label for="hours">Användning per dygn (timmar)</label>
@@ -587,21 +595,45 @@
                     <div class="res-label">Per timme</div>
                     <div class="res-val" id="res-hour">1,65 kr</div>
                     <div class="res-sub" id="kwh-hour">1,0 kWh</div>
+                    <select class="res-price-src advanced-only" id="src-hour" aria-label="Prisunderlag per timme" onchange="calculate()">
+                        <option value="spot" selected>Spotpris</option>
+                        <option value="month">Månadssnitt</option>
+                        <option value="year">12-mån snitt</option>
+                        <option value="custom">Eget elpris</option>
+                    </select>
                 </div>
                 <div class="res-box">
                     <div class="res-label">Per dygn</div>
                     <div class="res-val" id="res-day">6,60 kr</div>
                     <div class="res-sub" id="kwh-day">4,0 kWh</div>
+                    <select class="res-price-src advanced-only" id="src-day" aria-label="Prisunderlag per dygn" onchange="calculate()">
+                        <option value="spot" selected>Spotpris</option>
+                        <option value="month">Månadssnitt</option>
+                        <option value="year">12-mån snitt</option>
+                        <option value="custom">Eget elpris</option>
+                    </select>
                 </div>
                 <div class="res-box">
                     <div class="res-label">Per månad</div>
                     <div class="res-val" id="res-month">198 kr</div>
                     <div class="res-sub" id="kwh-month">120 kWh</div>
+                    <select class="res-price-src advanced-only" id="src-month" aria-label="Prisunderlag per månad" onchange="calculate()">
+                        <option value="spot">Spotpris</option>
+                        <option value="month" selected>Månadssnitt</option>
+                        <option value="year">12-mån snitt</option>
+                        <option value="custom">Eget elpris</option>
+                    </select>
                 </div>
                 <div class="res-box">
                     <div class="res-label">Per år</div>
                     <div class="res-val" id="res-year">2 376 kr</div>
                     <div class="res-sub" id="kwh-year">1 440 kWh</div>
+                    <select class="res-price-src advanced-only" id="src-year" aria-label="Prisunderlag per år" onchange="calculate()">
+                        <option value="spot">Spotpris</option>
+                        <option value="month">Månadssnitt</option>
+                        <option value="year" selected>12-mån snitt</option>
+                        <option value="custom">Eget elpris</option>
+                    </select>
                 </div>
             </div>
 
@@ -895,9 +927,23 @@
         }
     }
 
+    function getRateSek(source, manualOre) {
+        if (source === 'spot') return zonePrices.spotTotalOre / 100;
+        if (source === 'month') return zonePrices.monthTotalOre / 100;
+        if (source === 'year') return zonePrices.yearTotalOre / 100;
+        return manualOre / 100;
+    }
+
+    function onManualPriceInput() {
+        ['src-hour', 'src-day', 'src-month', 'src-year'].forEach(id => {
+            document.getElementById(id).value = 'custom';
+        });
+        calculate();
+    }
+
     function calculate() {
         const watt = parseFloat(document.getElementById('watt').value) || 0;
-        const priceOre = parseFloat(document.getElementById('price').value) || 0;
+        const manualOre = parseFloat(document.getElementById('price').value) || 0;
         const hours = parseFloat(document.getElementById('hours').value) || 0;
         const daysWeek = Math.min(7, Math.max(0, parseFloat(document.getElementById('days-week').value) || 0));
 
@@ -907,14 +953,15 @@
         const kwhMonth = (kwhDay * daysWeek * 52) / 12;
         const kwhYear = kwhDay * daysWeek * 52;
 
-        const hourSek = (calcMode === 'simple' ? zonePrices.spotTotalOre : priceOre) / 100;
-        const monthSek = (calcMode === 'simple' ? zonePrices.monthTotalOre : priceOre) / 100;
-        const yearSek = (calcMode === 'simple' ? zonePrices.yearTotalOre : priceOre) / 100;
+        const srcHour = calcMode === 'simple' ? 'spot' : document.getElementById('src-hour').value;
+        const srcDay = calcMode === 'simple' ? 'spot' : document.getElementById('src-day').value;
+        const srcMonth = calcMode === 'simple' ? 'month' : document.getElementById('src-month').value;
+        const srcYear = calcMode === 'simple' ? 'year' : document.getElementById('src-year').value;
 
-        const costHour = kwhHour * hourSek;
-        const costDay = kwhDay * hourSek;
-        const costMonth = kwhMonth * monthSek;
-        const costYear = kwhYear * yearSek;
+        const costHour = kwhHour * getRateSek(srcHour, manualOre);
+        const costDay = kwhDay * getRateSek(srcDay, manualOre);
+        const costMonth = kwhMonth * getRateSek(srcMonth, manualOre);
+        const costYear = kwhYear * getRateSek(srcYear, manualOre);
 
         document.getElementById('res-hour').innerText = formatSEK(costHour);
         document.getElementById('res-day').innerText = formatSEK(costDay);
@@ -943,8 +990,12 @@
 
         if (watt <= 0) return;
 
-        const costYear = (watt / 1000) * hours * daysWeek * 52 * (priceOre / 100);
-        const costMonth = costYear / 12;
+        const kwhMonth = ((watt / 1000) * hours * daysWeek * 52) / 12;
+        const kwhYear = (watt / 1000) * hours * daysWeek * 52;
+        const srcMonth = calcMode === 'simple' ? 'month' : document.getElementById('src-month').value;
+        const srcYear = calcMode === 'simple' ? 'year' : document.getElementById('src-year').value;
+        const costMonth = kwhMonth * getRateSek(srcMonth, priceOre);
+        const costYear = kwhYear * getRateSek(srcYear, priceOre);
 
         savedDevices.push({ name, watt, hours, daysWeek, costMonth, costYear });
         localStorage.setItem('wattkostnad_devices', JSON.stringify(savedDevices));
