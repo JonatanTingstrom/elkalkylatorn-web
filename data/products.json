@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T21:18:23Z",
-  "count": 100,
+  "generated_at": "2026-12-17T06:30:14Z",
+  "count": 136,
   "eprel_enabled": false,
   "categories": [
     "Belysning & Övrigt",
@@ -53,6 +53,16 @@
       "kwh_month": 3.4
     },
     {
+      "id": "alarm-cameras",
+      "icon": "📹",
+      "name": "Hemlarm + 3 övervakningskameror",
+      "category": "Belysning & Övrigt",
+      "watt": 22,
+      "hours": 24.0,
+      "days": 30,
+      "kwh_month": 15.84
+    },
+    {
       "id": "hairdryer",
       "icon": "💨",
       "name": "Hårtork",
@@ -73,6 +83,16 @@
       "kwh_month": 10.8
     },
     {
+      "id": "circular-saw",
+      "icon": "🪚",
+      "name": "Kap- & gersåg / cirkelsåg",
+      "category": "Belysning & Övrigt",
+      "watt": 1600,
+      "hours": 0.5,
+      "days": 4,
+      "kwh_month": 3.2
+    },
+    {
       "id": "air-compressor",
       "icon": "🔧",
       "name": "Kompressor i garage",
@@ -81,6 +101,16 @@
       "hours": 0.5,
       "days": 4,
       "kwh_month": 3.0
+    },
+    {
+      "id": "led-strip",
+      "icon": "🌈",
+      "name": "LED-list / RGB-belysning (5 m)",
+      "category": "Belysning & Övrigt",
+      "watt": 25,
+      "hours": 6.0,
+      "days": 30,
+      "kwh_month": 4.5
     },
     {
       "id": "charging-phones",
@@ -113,6 +143,26 @@
       "kwh_month": 1.12
     },
     {
+      "id": "hair-straightener",
+      "icon": "💇",
+      "name": "Plattång / locktång",
+      "category": "Belysning & Övrigt",
+      "watt": 60,
+      "hours": 0.25,
+      "days": 20,
+      "kwh_month": 0.3
+    },
+    {
+      "id": "power-station",
+      "icon": "🔋",
+      "name": "Portabel power station (laddning)",
+      "category": "Belysning & Övrigt",
+      "watt": 300,
+      "hours": 2.0,
+      "days": 4,
+      "kwh_month": 2.4
+    },
+    {
       "id": "robot-vacuum",
       "icon": "🤖",
       "name": "Robotdammsugare (laddning)",
@@ -121,6 +171,16 @@
       "hours": 2.0,
       "days": 15,
       "kwh_month": 1.05
+    },
+    {
+      "id": "garment-steamer",
+      "icon": "👔",
+      "name": "Steamer (klädångare)",
+      "category": "Belysning & Övrigt",
+      "watt": 1600,
+      "hours": 0.2,
+      "days": 10,
+      "kwh_month": 3.2
     },
     {
       "id": "iron",
@@ -133,6 +193,16 @@
       "kwh_month": 6.6
     },
     {
+      "id": "welder",
+      "icon": "⚡",
+      "name": "Svets (hobby/garage)",
+      "category": "Belysning & Övrigt",
+      "watt": 3200,
+      "hours": 0.5,
+      "days": 2,
+      "kwh_month": 3.2
+    },
+    {
       "id": "sewing-machine",
       "icon": "🧵",
       "name": "Symaskin",
@@ -143,6 +213,16 @@
       "kwh_month": 0.42
     },
     {
+      "id": "terrarium",
+      "icon": "🦎",
+      "name": "Terrarium (värmelampa + UV)",
+      "category": "Belysning & Övrigt",
+      "watt": 100,
+      "hours": 12.0,
+      "days": 30,
+      "kwh_month": 36.0
+    },
+    {
       "id": "grow-light",
       "icon": "🌿",
       "name": "Växtlampa (LED inomhusodling)",
@@ -151,6 +231,16 @@
       "hours": 12.0,
       "days": 30,
       "kwh_month": 18.0
+    },
+    {
+      "id": "steam-mop",
+      "icon": "🧼",
+      "name": "Ångmopp / ångtvätt",
+      "category": "Belysning & Övrigt",
+      "watt": 1500,
+      "hours": 0.5,
+      "days": 4,
+      "kwh_month": 3.0
     },
     {
       "id": "printer-3d",
@@ -203,6 +293,36 @@
       "kwh_month": 54.0
     },
     {
+      "id": "laser-printer",
+      "icon": "🖨️",
+      "name": "Laserskrivare (under utskrift)",
+      "category": "Dator & Gaming",
+      "watt": 450,
+      "hours": 0.1,
+      "days": 10,
+      "kwh_month": 0.45
+    },
+    {
+      "id": "mac-mini",
+      "icon": "💻",
+      "name": "Mac mini / liten minidator",
+      "category": "Dator & Gaming",
+      "watt": 25,
+      "hours": 8.0,
+      "days": 25,
+      "kwh_month": 5.0
+    },
+    {
+      "id": "mesh-wifi",
+      "icon": "📡",
+      "name": "Mesh WiFi-system (3 noder)",
+      "category": "Dator & Gaming",
+      "watt": 24,
+      "hours": 24.0,
+      "days": 30,
+      "kwh_month": 17.28
+    },
+    {
       "id": "nas-server",
       "icon": "💾",
       "name": "NAS / hemmaserver (2–4 diskar)",
@@ -243,6 +363,26 @@
       "kwh_month": 15.0
     },
     {
+      "id": "desktop-office",
+      "icon": "🖥️",
+      "name": "Stationär kontorsdator + skärm",
+      "category": "Dator & Gaming",
+      "watt": 130,
+      "hours": 8.0,
+      "days": 22,
+      "kwh_month": 22.88
+    },
+    {
+      "id": "steam-deck",
+      "icon": "🕹️",
+      "name": "Steam Deck / handhållen (laddning)",
+      "category": "Dator & Gaming",
+      "watt": 45,
+      "hours": 2.0,
+      "days": 20,
+      "kwh_month": 1.8
+    },
+    {
       "id": "monitor-ultrawide",
       "icon": "🖥️",
       "name": "Ultrawide-skärm 34–49 tum",
@@ -271,6 +411,16 @@
       "hours": 24.0,
       "days": 30,
       "kwh_month": 12.96
+    },
+    {
+      "id": "xbox-series-s",
+      "icon": "🎮",
+      "name": "Xbox Series S (under spel)",
+      "category": "Dator & Gaming",
+      "watt": 85,
+      "hours": 2.5,
+      "days": 30,
+      "kwh_month": 6.38
     },
     {
       "id": "xbox-series-x",
@@ -323,6 +473,26 @@
       "kwh_month": 5.4
     },
     {
+      "id": "electric-lawnmower",
+      "icon": "🌿",
+      "name": "Elektrisk gräsklippare (sladd)",
+      "category": "Elbil & Utomhus",
+      "watt": 1400,
+      "hours": 0.75,
+      "days": 4,
+      "kwh_month": 4.2
+    },
+    {
+      "id": "snow-blower-el",
+      "icon": "❄️",
+      "name": "Elektrisk snöslunga",
+      "category": "Elbil & Utomhus",
+      "watt": 2000,
+      "hours": 0.75,
+      "days": 6,
+      "kwh_month": 9.0
+    },
+    {
       "id": "electric-grill",
       "icon": "🥩",
       "name": "Elgrill (balkong/altan)",
@@ -333,6 +503,16 @@
       "kwh_month": 12.0
     },
     {
+      "id": "garage-door",
+      "icon": "🚗",
+      "name": "Garageportöppnare (snitt)",
+      "category": "Elbil & Utomhus",
+      "watt": 10,
+      "hours": 24.0,
+      "days": 30,
+      "kwh_month": 7.2
+    },
+    {
       "id": "water-pump",
       "icon": "🚰",
       "name": "Hydrofor / vattenpump (egen brunn)",
@@ -341,6 +521,16 @@
       "hours": 0.5,
       "days": 30,
       "kwh_month": 12.0
+    },
+    {
+      "id": "hedge-trimmer",
+      "icon": "✂️",
+      "name": "Häcksax (eldriven)",
+      "category": "Elbil & Utomhus",
+      "watt": 550,
+      "hours": 1.0,
+      "days": 2,
+      "kwh_month": 1.1
     },
     {
       "id": "pressure-washer",
@@ -361,6 +551,16 @@
       "hours": 4.0,
       "days": 20,
       "kwh_month": 184.0
+    },
+    {
+      "id": "leaf-blower",
+      "icon": "🍂",
+      "name": "Lövblås (eldriven)",
+      "category": "Elbil & Utomhus",
+      "watt": 2500,
+      "hours": 0.5,
+      "days": 4,
+      "kwh_month": 5.0
     },
     {
       "id": "pool-pump",
@@ -413,6 +613,16 @@
       "kwh_month": 18.0
     },
     {
+      "id": "log-splitter",
+      "icon": "🪓",
+      "name": "Vedklyv (elektrisk)",
+      "category": "Elbil & Utomhus",
+      "watt": 2200,
+      "hours": 2.0,
+      "days": 4,
+      "kwh_month": 17.6
+    },
+    {
       "id": "gutter-heating",
       "icon": "🧊",
       "name": "Värmekabel i hängränna/rör",
@@ -461,6 +671,26 @@
       "hours": 0.1,
       "days": 25,
       "kwh_month": 2.25
+    },
+    {
+      "id": "pizza-oven",
+      "icon": "🍕",
+      "name": "Elektrisk pizzaugn (bänkmodell)",
+      "category": "Kök",
+      "watt": 1800,
+      "hours": 0.75,
+      "days": 4,
+      "kwh_month": 5.4
+    },
+    {
+      "id": "hand-mixer",
+      "icon": "🧁",
+      "name": "Elvisp / stavmixer",
+      "category": "Kök",
+      "watt": 400,
+      "hours": 0.15,
+      "days": 8,
+      "kwh_month": 0.48
     },
     {
       "id": "espresso-machine",
@@ -513,6 +743,16 @@
       "kwh_month": 22.8
     },
     {
+      "id": "coffee-grinder",
+      "icon": "☕",
+      "name": "Kaffekvarn",
+      "category": "Kök",
+      "watt": 180,
+      "hours": 0.05,
+      "days": 30,
+      "kwh_month": 0.27
+    },
+    {
       "id": "kitchen-fan",
       "icon": "🌬️",
       "name": "Köksfläkt",
@@ -521,6 +761,16 @@
       "hours": 1.0,
       "days": 30,
       "kwh_month": 3.6
+    },
+    {
+      "id": "food-processor",
+      "icon": "🥣",
+      "name": "Köksmaskin / matberedare",
+      "category": "Kök",
+      "watt": 1000,
+      "hours": 0.25,
+      "days": 10,
+      "kwh_month": 2.5
     },
     {
       "id": "microwave",
@@ -533,6 +783,26 @@
       "kwh_month": 9.0
     },
     {
+      "id": "milk-frother",
+      "icon": "🥛",
+      "name": "Mjölkskummare",
+      "category": "Kök",
+      "watt": 500,
+      "hours": 0.1,
+      "days": 25,
+      "kwh_month": 1.25
+    },
+    {
+      "id": "rice-cooker",
+      "icon": "🍚",
+      "name": "Riskokare",
+      "category": "Kök",
+      "watt": 700,
+      "hours": 0.5,
+      "days": 12,
+      "kwh_month": 4.2
+    },
+    {
       "id": "slow-cooker",
       "icon": "🍲",
       "name": "Slow cooker / Crock-Pot",
@@ -541,6 +811,16 @@
       "hours": 6.0,
       "days": 6,
       "kwh_month": 7.92
+    },
+    {
+      "id": "sandwich-grill",
+      "icon": "🥪",
+      "name": "Smörgåsgrill / toastjärn",
+      "category": "Kök",
+      "watt": 750,
+      "hours": 0.2,
+      "days": 10,
+      "kwh_month": 1.5
     },
     {
       "id": "sous-vide",
@@ -561,6 +841,16 @@
       "hours": 0.75,
       "days": 25,
       "kwh_month": 37.5
+    },
+    {
+      "id": "dehydrator",
+      "icon": "🍄",
+      "name": "Svamptork / frukttork",
+      "category": "Kök",
+      "watt": 350,
+      "hours": 8.0,
+      "days": 4,
+      "kwh_month": 11.2
     },
     {
       "id": "oven",
@@ -623,6 +913,16 @@
       "kwh_month": 11.4
     },
     {
+      "id": "tv-32",
+      "icon": "📺",
+      "name": "Liten TV 32 tum (sovrum/stuga)",
+      "category": "TV & Ljud",
+      "watt": 40,
+      "hours": 3.0,
+      "days": 20,
+      "kwh_month": 2.4
+    },
+    {
       "id": "oled-tv-65",
       "icon": "📺",
       "name": "OLED TV 65 tum (snitt)",
@@ -681,6 +981,16 @@
       "hours": 6.0,
       "days": 30,
       "kwh_month": 2.16
+    },
+    {
+      "id": "turntable-amp",
+      "icon": "💿",
+      "name": "Vinylspelare + stereoförstärkare",
+      "category": "TV & Ljud",
+      "watt": 65,
+      "hours": 2.0,
+      "days": 15,
+      "kwh_month": 1.95
     },
     {
       "id": "dishwasher",
@@ -773,6 +1083,16 @@
       "kwh_month": 16.2
     },
     {
+      "id": "washer-40",
+      "icon": "🫧",
+      "name": "Tvättmaskin (40 °C snabbtvätt)",
+      "category": "Vitvaror",
+      "watt": 650,
+      "hours": 1.0,
+      "days": 15,
+      "kwh_month": 9.75
+    },
+    {
       "id": "washer",
       "icon": "🫧",
       "name": "Tvättmaskin (60 °C tvätt)",
@@ -843,6 +1163,16 @@
       "kwh_month": 540.0
     },
     {
+      "id": "circulation-pump",
+      "icon": "🔄",
+      "name": "Cirkulationspump (värmesystem)",
+      "category": "Värme & Klimat",
+      "watt": 35,
+      "hours": 24.0,
+      "days": 30,
+      "kwh_month": 25.2
+    },
+    {
       "id": "electric-boiler",
       "icon": "🔥",
       "name": "Elpanna (vattenburen värme)",
@@ -851,6 +1181,16 @@
       "hours": 12.0,
       "days": 30,
       "kwh_month": 1260.0
+    },
+    {
+      "id": "elpatron",
+      "icon": "🔥",
+      "name": "Elpatron i ackumulatortank",
+      "category": "Värme & Klimat",
+      "watt": 6000,
+      "hours": 6.0,
+      "days": 30,
+      "kwh_month": 1080.0
     },
     {
       "id": "ftx-ventilation",
@@ -893,6 +1233,16 @@
       "kwh_month": 144.0
     },
     {
+      "id": "floor-heating-hall",
+      "icon": "♨️",
+      "name": "Golvvärme hall/entré (snitt)",
+      "category": "Värme & Klimat",
+      "watt": 450,
+      "hours": 8.0,
+      "days": 30,
+      "kwh_month": 108.0
+    },
+    {
       "id": "towel-dryer",
       "icon": "🧣",
       "name": "Handdukstork (el)",
@@ -911,6 +1261,16 @@
       "hours": 2.0,
       "days": 12,
       "kwh_month": 48.0
+    },
+    {
+      "id": "convector-heater",
+      "icon": "🔥",
+      "name": "Konvektorelement",
+      "category": "Värme & Klimat",
+      "watt": 1500,
+      "hours": 6.0,
+      "days": 30,
+      "kwh_month": 270.0
     },
     {
       "id": "car-heater",
