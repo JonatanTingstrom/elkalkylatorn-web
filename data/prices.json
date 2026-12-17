@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-16",
-  "generated_at": "2026-12-16T20:39:24Z",
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T21:37:13Z",
   "source": "elprisetjustnu.se",
   "zones": {
     "SE1": {
-      "avg_spot_ore": 79,
-      "min_spot_ore": 48,
-      "max_spot_ore": 120,
-      "current_month_avg_spot_ore": 54,
-      "annual_avg_spot_ore": 43,
+      "avg_spot_ore": 162,
+      "min_spot_ore": 88,
+      "max_spot_ore": 230,
+      "current_month_avg_spot_ore": 81,
+      "annual_avg_spot_ore": 46,
       "monthly": [
         {
           "month": "2026-01",
@@ -56,16 +56,16 @@
         },
         {
           "month": "2026-12",
-          "avg_spot_ore": 54
+          "avg_spot_ore": 81
         }
       ]
     },
     "SE2": {
-      "avg_spot_ore": 89,
-      "min_spot_ore": 52,
-      "max_spot_ore": 133,
-      "current_month_avg_spot_ore": 61,
-      "annual_avg_spot_ore": 45,
+      "avg_spot_ore": 174,
+      "min_spot_ore": 101,
+      "max_spot_ore": 234,
+      "current_month_avg_spot_ore": 89,
+      "annual_avg_spot_ore": 49,
       "monthly": [
         {
           "month": "2026-01",
@@ -113,16 +113,16 @@
         },
         {
           "month": "2026-12",
-          "avg_spot_ore": 61
+          "avg_spot_ore": 89
         }
       ]
     },
     "SE3": {
-      "avg_spot_ore": 134,
-      "min_spot_ore": 97,
-      "max_spot_ore": 160,
-      "current_month_avg_spot_ore": 153,
-      "annual_avg_spot_ore": 83,
+      "avg_spot_ore": 185,
+      "min_spot_ore": 109,
+      "max_spot_ore": 246,
+      "current_month_avg_spot_ore": 161,
+      "annual_avg_spot_ore": 86,
       "monthly": [
         {
           "month": "2026-01",
@@ -170,16 +170,16 @@
         },
         {
           "month": "2026-12",
-          "avg_spot_ore": 153
+          "avg_spot_ore": 161
         }
       ]
     },
     "SE4": {
-      "avg_spot_ore": 166,
-      "min_spot_ore": 99,
-      "max_spot_ore": 208,
-      "current_month_avg_spot_ore": 217,
-      "annual_avg_spot_ore": 114,
+      "avg_spot_ore": 190,
+      "min_spot_ore": 110,
+      "max_spot_ore": 243,
+      "current_month_avg_spot_ore": 210,
+      "annual_avg_spot_ore": 116,
       "monthly": [
         {
           "month": "2026-01",
@@ -227,7 +227,7 @@
         },
         {
           "month": "2026-12",
-          "avg_spot_ore": 217
+          "avg_spot_ore": 210
         }
       ]
     }
