@@ -869,6 +869,33 @@
                 <p>De två största vinsterna för de flesta hushåll är att se över sitt elavtal (undvika dyra rörliga påslag eller anvisningsavtal) samt att sänka uppvärmningen med 1–2 grader och styra elbilsladdning till natten.</p>
             </details>
         </section>
+
+        <section class="card seo-text" aria-label="Fördjupande guider per produkt">
+            <h2>Populära guider: Vad kostar det i el?</h2>
+            <p>Se uträkningar per elområde (SE1–SE4) och spartips för de mest sökta prylarna i hemmet:</p>
+            <div class="presets" style="margin-bottom: 0;">
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/golvvarme.html">♨️ Golvvärme</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/gamingdator.html">🖥️ Gamingdator</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/bastu.html">🧖 Bastu</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/spabad.html">🛁 Spabad</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/elbilsladdare.html">🔌 Elbilsladdare</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/luftvarmepump.html">🌡️ Luftvärmepump</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/bergvarmepump.html">🌡️ Bergvärmepump</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/torktumlare.html">🧺 Torktumlare</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/tvattmaskin.html">🫧 Tvättmaskin</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/diskmaskin.html">🍽️ Diskmaskin</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/kyl-och-frys.html">❄️ Kyl &amp; Frys</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/airfryer.html">🍟 Airfryer</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/playstation-5.html">🎮 PlayStation 5</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/handdukstork.html">🧣 Handdukstork</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/varmvattenberedare.html">🚿 Varmvattenberedare</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/poolpump.html">🏊 Poolpump</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/elelement.html">🔥 Elelement</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/kupevarmare.html">🔥 Kupévärmare</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/ugn.html">🍕 Ugn</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/avfuktare.html">💧 Avfuktare</a>
+            </div>
+        </section>
     </main>
 
     <footer>
@@ -1205,8 +1232,27 @@
                 catSelect.appendChild(opt);
             });
             filterAllProducts();
+            applyUrlParams();
         } catch (_) {
-            // Faller tillbaka på POPULAR_PRESETS
+            applyUrlParams();
+        }
+    }
+
+    function applyUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        const zoneParam = (params.get('zone') || '').toUpperCase();
+        if (['SE1', 'SE2', 'SE3', 'SE4'].includes(zoneParam)) {
+            selectZone(zoneParam);
+        }
+        const prylParam = params.get('pryl');
+        if (prylParam) {
+            const pool = catalogProducts.length > 0 ? catalogProducts : POPULAR_PRESETS;
+            const match = pool.find(p => p.id === prylParam);
+            if (match) {
+                activeProductId = match.id;
+                setPreset(match.name, match.watt, match.hours, match.days, null);
+                filterAllProducts();
+            }
         }
     }
 
