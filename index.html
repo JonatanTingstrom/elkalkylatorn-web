@@ -757,6 +757,10 @@
                 <div id="hourly-selected" style="margin-top:6px; font-size:0.82rem; color:var(--text);"></div>
             </div>
 
+            <div style="margin-top: 12px; display: flex; justify-content: flex-end;">
+                <button type="button" class="btn-ghost" id="share-btn" onclick="copyShareLink()">🔗 Kopiera länk till denna uträkning</button>
+            </div>
+
             <div class="add-row advanced-only">
                 <input type="text" id="device-name" placeholder="Namn på pryl (t.ex. Gamingdator)" style="flex: 1; min-width: 180px;">
                 <button type="button" class="btn-primary" onclick="addDevice()">+ Lägg till i min lista</button>
@@ -1349,18 +1353,26 @@
 
         let totalMonth = 0;
         let totalYear = 0;
-
-        savedDevices.forEach((d, idx) => {
+        let maxYear = 0;
+        savedDevices.forEach(d => {
             totalMonth += d.costMonth;
             totalYear += d.costYear;
+            if (d.costYear > maxYear) maxYear = d.costYear;
+        });
 
+        savedDevices.forEach((d, idx) => {
+            const pct = totalYear > 0 ? Math.round((d.costYear / totalYear) * 100) : 0;
+            const isTop = savedDevices.length > 1 && d.costYear === maxYear && maxYear > 0;
             const item = document.createElement('div');
             item.className = 'device-item';
             const freqLabel = d.daysWeek ? `${d.daysWeek} dgr/vecka` : `${d.days} dagar/mån`;
             item.innerHTML = `
-                <div class="device-info">
-                    <strong>${escapeHtml(d.name)}</strong>
-                    <span>${d.watt} W · ${d.hours} h/dygn · ${freqLabel}</span>
+                <div class="device-info" style="flex: 1; min-width: 190px;">
+                    <strong>${escapeHtml(d.name)} ${isTop ? '<span style="font-size:0.72rem; background:#fef3c7; color:#92400e; padding:2px 7px; border-radius:999px; font-weight:600; margin-left:4px;">🔥 Störst förbrukare</span>' : ''}</strong>
+                    <span>${d.watt} W · ${d.hours} h/dygn · ${freqLabel} · <strong>${pct} % av totalen</strong></span>
+                    <div style="margin-top:6px; height:6px; width:100%; max-width:260px; background:var(--border); border-radius:999px; overflow:hidden;">
+                        <div style="height:100%; width:${pct}%; background:${isTop ? '#d97706' : 'var(--primary)'}; border-radius:999px;"></div>
+                    </div>
                 </div>
                 <div class="device-cost">
                     <div>
@@ -1434,7 +1446,17 @@
                 activeProductId = match.id;
                 setPreset(match.name, match.watt, match.hours, match.days, null);
                 filterAllProducts();
+                return;
             }
+        }
+        const wattParam = parseFloat(params.get('watt'));
+        if (!isNaN(wattParam) && wattParam > 0) {
+            document.getElementById('watt').value = wattParam;
+            const hoursParam = parseFloat(params.get('hours'));
+            const daysParam = parseFloat(params.get('days'));
+            if (!isNaN(hoursParam)) document.getElementById('hours').value = hoursParam;
+            if (!isNaN(daysParam)) document.getElementById('days-week').value = Math.min(7, Math.max(1, daysParam));
+            calculate();
         }
     }
 
@@ -1489,6 +1511,29 @@
             };
             container.appendChild(btn);
         });
+    }
+
+    function copyShareLink() {
+        const url = new URL(window.location.href.split('?')[0]);
+        url.searchParams.set('zone', currentZone);
+        if (activeProductId) {
+            url.searchParams.set('pryl', activeProductId);
+        } else {
+            url.searchParams.set('watt', document.getElementById('watt').value);
+            url.searchParams.set('hours', document.getElementById('hours').value);
+            url.searchParams.set('days', document.getElementById('days-week').value);
+        }
+        const shareUrl = url.toString();
+        const btn = document.getElementById('share-btn');
+        const showCopied = () => {
+            btn.textContent = '✓ Länk kopierad!';
+            setTimeout(() => { btn.textContent = '🔗 Kopiera länk till denna uträkning'; }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(showCopied).catch(() => prompt('Kopiera länken:', shareUrl));
+        } else {
+            prompt('Kopiera länken:', shareUrl);
+        }
     }
 
     function selectCatalogProduct() {
