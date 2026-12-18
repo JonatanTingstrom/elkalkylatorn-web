@@ -650,7 +650,7 @@
                     <div class="res-val" id="res-hour">1,65 kr</div>
                     <div class="res-sub" id="kwh-hour">1,0 kWh</div>
                     <select class="res-price-src advanced-only" id="src-hour" aria-label="Prisunderlag per timme" onchange="calculate()">
-                        <option value="spot" selected>Spotpris</option>
+                        <option value="spot" selected>Spotpris (just nu)</option>
                         <option value="month">Månadssnitt</option>
                         <option value="year">12-mån snitt</option>
                         <option value="custom">Eget elpris</option>
@@ -690,6 +690,8 @@
                     </select>
                 </div>
             </div>
+
+            <div id="cheapest-hours-bar" style="display:none; margin-top:12px; padding:10px 14px; background:var(--accent-bg); border:1px solid var(--accent-border); border-radius:8px; font-size:0.84rem; color:var(--text);"></div>
 
             <div class="add-row advanced-only">
                 <input type="text" id="device-name" placeholder="Namn på pryl (t.ex. Gamingdator)" style="flex: 1; min-width: 180px;">
@@ -913,7 +915,7 @@
     let currentZone = 'SE3';
     let calcMode = 'simple';
     let priceMode = 'annual';
-    let zonePrices = { spotTotalOre: 165, monthTotalOre: 165, yearTotalOre: 165 };
+    let zonePrices = { nowTotalOre: 165, spotTotalOre: 165, monthTotalOre: 165, yearTotalOre: 165 };
     let cachedStaticPrices = null;
     let savedDevices = JSON.parse(localStorage.getItem('wattkostnad_devices') || '[]');
 
@@ -984,11 +986,34 @@
         await loadSpotPrice(currentZone);
     }
 
+    function padHour(h) {
+        return String(h).padStart(2, '0');
+    }
+
+    function updateCheapestBar(zone, nowHour, nowOre, cheapest, priciest) {
+        const bar = document.getElementById('cheapest-hours-bar');
+        if (!cheapest) {
+            bar.style.display = 'none';
+            return;
+        }
+        const cRange = `${padHour(cheapest.start_hour)}–${padHour(cheapest.end_hour)}`;
+        const pRange = priciest ? `${padHour(priciest.start_hour)}–${padHour(priciest.end_hour)}` : null;
+        let html = `💡 <strong>Billigast idag (${zone}): kl. ${cRange}</strong> (ca ${cheapest.avg_spot_ore} öre spot)`;
+        if (pRange) {
+            html += ` · Dyrast: kl. ${pRange} (ca ${priciest.avg_spot_ore} öre)`;
+        }
+        html += ` · Just nu kl. ${padHour(nowHour)}: <strong>${nowOre} öre</strong>`;
+        bar.innerHTML = html;
+        bar.style.display = 'block';
+    }
+
     async function loadSpotPrice(zone) {
         const statusEl = document.getElementById('spot-status');
         statusEl.innerText = 'Hämtar elpris för ' + zone + '...';
 
-        const todayStr = new Date().toISOString().slice(0, 10);
+        const now = new Date();
+        const todayStr = now.toISOString().slice(0, 10);
+        const nowHour = now.getHours();
 
         // 1. Läs statisk data genererad av Python-backend (data/prices.json)
         try {
@@ -999,10 +1024,14 @@
             if (cachedStaticPrices && cachedStaticPrices.zones && cachedStaticPrices.zones[zone]) {
                 const z = cachedStaticPrices.zones[zone];
                 const spotOre = z.avg_spot_ore;
+                const nowOre = Array.isArray(z.hourly_spot_ore) && typeof z.hourly_spot_ore[nowHour] === 'number'
+                    ? z.hourly_spot_ore[nowHour]
+                    : spotOre;
                 const monthOre = typeof z.current_month_avg_spot_ore === 'number' ? z.current_month_avg_spot_ore : spotOre;
                 const yearOre = typeof z.annual_avg_spot_ore === 'number' ? z.annual_avg_spot_ore : spotOre;
 
                 zonePrices = {
+                    nowTotalOre: nowOre + EXTRA_COSTS_ORE,
                     spotTotalOre: spotOre + EXTRA_COSTS_ORE,
                     monthTotalOre: monthOre + EXTRA_COSTS_ORE,
                     yearTotalOre: yearOre + EXTRA_COSTS_ORE
@@ -1011,12 +1040,12 @@
                 document.getElementById('price').value = priceMode === 'today' ? zonePrices.spotTotalOre : zonePrices.yearTotalOre;
 
                 if (calcMode === 'simple') {
-                    statusEl.innerHTML = `Spot idag (${zone}): <strong>${spotOre} öre</strong><br><span style="font-size:0.78rem;">Månad: ${monthOre} öre · 12-mån: ${yearOre} öre (+ ~${EXTRA_COSTS_ORE} öre nät/skatt)</span>`;
-                } else if (priceMode === 'today') {
-                    statusEl.innerHTML = `Dagens snittspot (${zone}): <strong>${spotOre} öre</strong><br><span style="font-size:0.78rem;">12-mån snitt: ${yearOre} öre · + ~${EXTRA_COSTS_ORE} öre nät/skatt</span>`;
+                    statusEl.innerHTML = `Just nu kl. ${padHour(nowHour)} (${zone}): <strong>${nowOre} öre</strong><br><span style="font-size:0.78rem;">Dygn: ${spotOre} öre · Månad: ${monthOre} öre · 12-mån: ${yearOre} öre (+ ~${EXTRA_COSTS_ORE} öre nät/skatt)</span>`;
                 } else {
-                    statusEl.innerHTML = `12-mån snittspot (${zone}): <strong>${yearOre} öre</strong><br><span style="font-size:0.78rem;">Idag: ${spotOre} öre · + ~${EXTRA_COSTS_ORE} öre nät/skatt</span>`;
+                    statusEl.innerHTML = `Just nu kl. ${padHour(nowHour)} (${zone}): <strong>${nowOre} öre</strong><br><span style="font-size:0.78rem;">Dygnssnitt: ${spotOre} öre · 12-mån: ${yearOre} öre (+ ~${EXTRA_COSTS_ORE} öre nät/skatt)</span>`;
                 }
+
+                updateCheapestBar(zone, nowHour, nowOre, z.cheapest_window, z.priciest_window);
 
                 // Om data/prices.json är från idag behöver vi inte anropa live-API
                 if (cachedStaticPrices.date === todayStr) {
@@ -1029,7 +1058,6 @@
         }
 
         // 2. Fallback: hämta dagens spotpris direkt från elprisetjustnu.se
-        const now = new Date();
         const year = now.getFullYear();
         const month = String(now.getMonth() + 1).padStart(2, '0');
         const day = String(now.getDate()).padStart(2, '0');
@@ -1043,6 +1071,25 @@
 
             const avgSek = data.reduce((sum, item) => sum + item.SEK_per_kWh, 0) / data.length;
             const spotOre = Math.round(avgSek * 100);
+
+            const buckets = Array.from({ length: 24 }, () => []);
+            data.forEach(item => {
+                if (item.time_start && typeof item.SEK_per_kWh === 'number') {
+                    const hr = parseInt(item.time_start.slice(11, 13), 10);
+                    if (hr >= 0 && hr <= 23) buckets[hr].push(item.SEK_per_kWh * 100);
+                }
+            });
+            const hourly = buckets.map(b => b.length ? Math.round(b.reduce((a, c) => a + c, 0) / b.length) : spotOre);
+            const nowOre = hourly[nowHour] ?? spotOre;
+
+            let bestStart = 0, bestAvg = Infinity, worstStart = 0, worstAvg = -Infinity;
+            for (let s = 0; s < 22; s++) {
+                const wAvg = (hourly[s] + hourly[s + 1] + hourly[s + 2]) / 3;
+                if (wAvg < bestAvg) { bestAvg = wAvg; bestStart = s; }
+                if (wAvg > worstAvg) { worstAvg = wAvg; worstStart = s; }
+            }
+
+            zonePrices.nowTotalOre = nowOre + EXTRA_COSTS_ORE;
             zonePrices.spotTotalOre = spotOre + EXTRA_COSTS_ORE;
             if (!cachedStaticPrices) {
                 zonePrices.monthTotalOre = zonePrices.spotTotalOre;
@@ -1050,19 +1097,27 @@
             }
 
             document.getElementById('price').value = priceMode === 'today' ? zonePrices.spotTotalOre : zonePrices.yearTotalOre;
-            statusEl.innerHTML = `Dagens snittspot (${zone}): <strong>${spotOre} öre</strong> (+ ~${EXTRA_COSTS_ORE} öre nät/skatt)`;
+            statusEl.innerHTML = `Just nu kl. ${padHour(nowHour)} (${zone}): <strong>${nowOre} öre</strong> (dygnssnitt: ${spotOre} öre + ~${EXTRA_COSTS_ORE} öre nät/skatt)`;
+            updateCheapestBar(
+                zone,
+                nowHour,
+                nowOre,
+                { start_hour: bestStart, end_hour: bestStart + 3, avg_spot_ore: Math.round(bestAvg) },
+                { start_hour: worstStart, end_hour: worstStart + 3, avg_spot_ore: Math.round(worstAvg) }
+            );
             calculate();
         } catch (err) {
             const fallback = FALLBACK_TOTAL_PRICES[zone] || 165;
-            zonePrices = { spotTotalOre: fallback, monthTotalOre: fallback, yearTotalOre: fallback };
+            zonePrices = { nowTotalOre: fallback, spotTotalOre: fallback, monthTotalOre: fallback, yearTotalOre: fallback };
             document.getElementById('price').value = fallback;
             statusEl.innerHTML = `Visar riktvärde för ${zone}: <strong>${fallback} öre/kWh</strong>`;
+            updateCheapestBar(zone, nowHour, fallback - EXTRA_COSTS_ORE, null, null);
             calculate();
         }
     }
 
-    function getRateSek(source, manualOre) {
-        if (source === 'spot') return zonePrices.spotTotalOre / 100;
+    function getRateSek(source, manualOre, isHour = false) {
+        if (source === 'spot') return (isHour ? zonePrices.nowTotalOre : zonePrices.spotTotalOre) / 100;
         if (source === 'month') return zonePrices.monthTotalOre / 100;
         if (source === 'year') return zonePrices.yearTotalOre / 100;
         return manualOre / 100;
@@ -1092,10 +1147,10 @@
         const srcMonth = calcMode === 'simple' ? 'month' : document.getElementById('src-month').value;
         const srcYear = calcMode === 'simple' ? 'year' : document.getElementById('src-year').value;
 
-        const costHour = kwhHour * getRateSek(srcHour, manualOre);
-        const costDay = kwhDay * getRateSek(srcDay, manualOre);
-        const costMonth = kwhMonth * getRateSek(srcMonth, manualOre);
-        const costYear = kwhYear * getRateSek(srcYear, manualOre);
+        const costHour = kwhHour * getRateSek(srcHour, manualOre, true);
+        const costDay = kwhDay * getRateSek(srcDay, manualOre, false);
+        const costMonth = kwhMonth * getRateSek(srcMonth, manualOre, false);
+        const costYear = kwhYear * getRateSek(srcYear, manualOre, false);
 
         document.getElementById('res-hour').innerText = formatSEK(costHour);
         document.getElementById('res-day').innerText = formatSEK(costDay);
