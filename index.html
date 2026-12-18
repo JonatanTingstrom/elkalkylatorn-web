@@ -1095,13 +1095,37 @@
         bar.style.display = 'block';
     }
 
+    let selectedChartHour = null;
+    let selectedChartVal = null;
+
+    function updateSelectedChartInfo() {
+        const infoEl = document.getElementById('hourly-selected');
+        if (!infoEl || selectedChartHour === null || selectedChartVal === null) return;
+
+        const totalOre = selectedChartVal + EXTRA_COSTS_ORE;
+        const rateSek = totalOre / 100;
+        const watt = parseFloat(document.getElementById('watt').value) || 0;
+        const deviceCostHour = (watt / 1000) * rateSek;
+        const deviceName = document.getElementById('device-name').value.trim() || 'Vald pryl';
+
+        let text = `Kl. <strong>${padHour(selectedChartHour)}–${padHour(selectedChartHour + 1)}</strong>: <strong>${selectedChartVal} öre/kWh</strong> spot (totalt ca ${totalOre} öre)`;
+        if (watt > 0) {
+            text += `<br>⚡ <strong>${escapeHtml(deviceName)}:</strong> ${formatSEK(deviceCostHour)}/timme`;
+        }
+        if (savedDevices.length > 0) {
+            const listWatt = savedDevices.reduce((sum, d) => sum + (parseFloat(d.watt) || 0), 0);
+            const listCostHour = (listWatt / 1000) * rateSek;
+            text += ` · <strong>Din lista (${savedDevices.length} st):</strong> ${formatSEK(listCostHour)}/timme`;
+        }
+        infoEl.innerHTML = text;
+    }
+
     function selectChartHour(hr, val, barEl) {
+        selectedChartHour = hr;
+        selectedChartVal = val;
         document.querySelectorAll('#hourly-bars .h-bar').forEach(b => b.classList.remove('selected'));
         if (barEl) barEl.classList.add('selected');
-        const infoEl = document.getElementById('hourly-selected');
-        if (infoEl) {
-            infoEl.innerHTML = `Kl. <strong>${padHour(hr)}–${padHour(hr + 1)}</strong>: <strong>${val} öre/kWh</strong> spot (totalt ca <strong>${val + EXTRA_COSTS_ORE} öre/kWh</strong> inkl. nät &amp; skatt)`;
-        }
+        updateSelectedChartInfo();
     }
 
     function renderHourlyChart(hourly, nowHour) {
@@ -1298,6 +1322,7 @@
         if (summaryEl) {
             summaryEl.innerHTML = `Beräknar på: <strong>${escapeHtml(name)} (${watt} W)</strong> · ${hours} h/dygn · ${daysWeek} dgr/vecka`;
         }
+        updateSelectedChartInfo();
     }
 
     function addDevice() {
