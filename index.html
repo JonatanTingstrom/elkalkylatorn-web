@@ -300,6 +300,55 @@
             fill: #334155;
             pointer-events: none;
         }
+
+        .hourly-chart-wrap {
+            display: none;
+            margin-top: 10px;
+            padding: 12px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+        .hourly-chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .hourly-bars {
+            display: grid;
+            grid-template-columns: repeat(24, 1fr);
+            gap: 3px;
+            align-items: end;
+            height: 68px;
+        }
+        .h-bar-col {
+            height: 100%;
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+        }
+        .h-bar {
+            width: 100%;
+            border-radius: 3px 3px 0 0;
+            background: #94a3b8;
+            transition: opacity 0.15s;
+            min-height: 4px;
+        }
+        .h-bar.low { background: #0d9488; }
+        .h-bar.high { background: #d97706; }
+        .h-bar.now { box-shadow: 0 0 0 2px #0f172a; }
+        .hourly-axis {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-top: 4px;
+        }
         .zone-legend { display: flex; flex-direction: column; gap: 8px; width: 100%; }
         .legend-item {
             padding: 8px 12px;
@@ -693,6 +742,17 @@
 
             <div id="cheapest-hours-bar" style="display:none; margin-top:12px; padding:10px 14px; background:var(--accent-bg); border:1px solid var(--accent-border); border-radius:8px; font-size:0.84rem; color:var(--text);"></div>
 
+            <div class="hourly-chart-wrap" id="hourly-chart-wrap" aria-label="Dagens timpriser">
+                <div class="hourly-chart-header">
+                    <span><strong>Dagens spotpris per timme</strong> (öre/kWh, för muspekaren över stapel)</span>
+                    <span>🟢 Billig · 🟠 Dyr · ⬛ Nu</span>
+                </div>
+                <div class="hourly-bars" id="hourly-bars"></div>
+                <div class="hourly-axis">
+                    <span>00</span><span>06</span><span>12</span><span>18</span><span>23</span>
+                </div>
+            </div>
+
             <div class="add-row advanced-only">
                 <input type="text" id="device-name" placeholder="Namn på pryl (t.ex. Gamingdator)" style="flex: 1; min-width: 180px;">
                 <button type="button" class="btn-primary" onclick="addDevice()">+ Lägg till i min lista</button>
@@ -896,6 +956,26 @@
                 <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/kupevarmare.html">🔥 Kupévärmare</a>
                 <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/ugn.html">🍕 Ugn</a>
                 <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/avfuktare.html">💧 Avfuktare</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/elpatron.html">🔥 Elpatron</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/laddhybrid.html">🔋 Laddhybrid</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/elcykel.html">🚲 Elcykel</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/infravarmare.html">☀️ Infravärmare</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/varmeflakt.html">🔥 Värmefläkt</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/3d-skrivare.html">🖨️ 3D-skrivare</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/vinkyl.html">🍷 Vinkyl</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/frysbox.html">🥶 Frysbox</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/torkskap.html">👕 Torkskåp</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/robotgrasklippare.html">🌱 Robotgräsklippare</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/poolvarmepump.html">🏊 Poolvärmepump</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/ftx-ventilation.html">🌬️ FTX-ventilation</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/kaffebryggare.html">☕ Kaffebryggare</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/induktionshall.html">🍳 Induktionshäll</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/portabel-ac.html">❄️ Portabel AC</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/akvarium.html">🐠 Akvarium</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/nas-hemmaserver.html">💾 NAS / Server</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/oled-tv.html">📺 OLED TV</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/vattenkokare.html">🫖 Vattenkokare</a>
+                <a class="preset-btn" style="text-decoration:none;" href="vad-kostar/mikrovagsugn.html">🍲 Mikrovågsugn</a>
             </div>
         </section>
     </main>
@@ -1007,6 +1087,35 @@
         bar.style.display = 'block';
     }
 
+    function renderHourlyChart(hourly, nowHour) {
+        const wrap = document.getElementById('hourly-chart-wrap');
+        const container = document.getElementById('hourly-bars');
+        if (!Array.isArray(hourly) || hourly.length !== 24) {
+            wrap.style.display = 'none';
+            return;
+        }
+        const maxVal = Math.max(...hourly, 1);
+        const avgVal = hourly.reduce((a, b) => a + b, 0) / hourly.length;
+        container.innerHTML = '';
+
+        hourly.forEach((val, hr) => {
+            const col = document.createElement('div');
+            col.className = 'h-bar-col';
+            const bar = document.createElement('div');
+            let cls = 'h-bar';
+            if (val <= avgVal * 0.85) cls += ' low';
+            else if (val >= avgVal * 1.15) cls += ' high';
+            if (hr === nowHour) cls += ' now';
+            bar.className = cls;
+            const pct = Math.max(8, Math.round((Math.max(0, val) / maxVal) * 100));
+            bar.style.height = pct + '%';
+            bar.title = `Kl. ${padHour(hr)}–${padHour(hr + 1)}: ${val} öre/kWh spot (+ ~${EXTRA_COSTS_ORE} öre nät/skatt)`;
+            col.appendChild(bar);
+            container.appendChild(col);
+        });
+        wrap.style.display = 'block';
+    }
+
     async function loadSpotPrice(zone) {
         const statusEl = document.getElementById('spot-status');
         statusEl.innerText = 'Hämtar elpris för ' + zone + '...';
@@ -1046,6 +1155,7 @@
                 }
 
                 updateCheapestBar(zone, nowHour, nowOre, z.cheapest_window, z.priciest_window);
+                renderHourlyChart(z.hourly_spot_ore, nowHour);
 
                 // Om data/prices.json är från idag behöver vi inte anropa live-API
                 if (cachedStaticPrices.date === todayStr) {
@@ -1105,6 +1215,7 @@
                 { start_hour: bestStart, end_hour: bestStart + 3, avg_spot_ore: Math.round(bestAvg) },
                 { start_hour: worstStart, end_hour: worstStart + 3, avg_spot_ore: Math.round(worstAvg) }
             );
+            renderHourlyChart(hourly, nowHour);
             calculate();
         } catch (err) {
             const fallback = FALLBACK_TOTAL_PRICES[zone] || 165;
