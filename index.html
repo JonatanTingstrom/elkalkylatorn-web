@@ -222,6 +222,16 @@
             color: var(--primary);
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
         }
+        input:disabled {
+            background: #f1f5f9;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+        .btn-primary:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
         .advanced-only { display: none !important; }
         .is-advanced .advanced-only { display: flex !important; }
         .is-advanced label.advanced-only,
@@ -762,8 +772,8 @@
             </div>
 
             <div class="add-row">
-                <input type="text" id="device-name" placeholder="Namn på pryl (t.ex. Gamingdator)" style="flex: 1; min-width: 180px;">
-                <button type="button" class="btn-primary" onclick="addDevice()">+ Lägg till i min lista</button>
+                <input type="text" id="device-name" placeholder="Välj en pryl ovan först..." style="flex: 1; min-width: 180px;" disabled>
+                <button type="button" class="btn-primary" id="add-device-btn" onclick="addDevice()" disabled>+ Lägg till i min lista</button>
             </div>
         </section>
 
@@ -1017,6 +1027,19 @@
         return Math.round(num).toLocaleString('sv-SE') + ' kWh';
     }
 
+    let hasSelectedProduct = false;
+
+    function updateAddRowState() {
+        const enabled = calcMode === 'advanced' || hasSelectedProduct;
+        const nameInput = document.getElementById('device-name');
+        const addBtn = document.getElementById('add-device-btn');
+        if (nameInput) {
+            nameInput.disabled = !enabled;
+            nameInput.placeholder = enabled ? 'Namn på pryl (t.ex. Gamingdator)' : 'Välj en pryl ovan först...';
+        }
+        if (addBtn) addBtn.disabled = !enabled;
+    }
+
     function setCalcMode(mode, btn) {
         calcMode = mode;
         const card = document.getElementById('calc-card');
@@ -1039,9 +1062,11 @@
             simpleSummary.style.display = 'block';
             loadSpotPrice(currentZone);
         }
+        updateAddRowState();
     }
 
     function setPreset(name, watt, hours, daysPerMonth, btn) {
+        hasSelectedProduct = true;
         const daysPerWeek = Math.min(7, Math.max(1, Math.round((daysPerMonth * 12) / 52)));
         document.getElementById('device-name').value = name;
         document.getElementById('watt').value = watt;
@@ -1049,6 +1074,7 @@
         document.getElementById('days-week').value = daysPerWeek;
         document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
         if (btn) btn.classList.add('active');
+        updateAddRowState();
         calculate();
     }
 
