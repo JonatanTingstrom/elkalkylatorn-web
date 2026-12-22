@@ -1,50 +1,50 @@
 {
-  "date": "2026-12-21",
-  "generated_at": "2026-12-21T13:00:34Z",
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T12:43:12Z",
   "source": "elprisetjustnu.se",
   "zones": {
     "SE1": {
-      "avg_spot_ore": 100,
-      "min_spot_ore": 76,
-      "max_spot_ore": 126,
+      "avg_spot_ore": 116,
+      "min_spot_ore": 53,
+      "max_spot_ore": 184,
       "hourly_spot_ore": [
+        83,
+        87,
+        87,
+        83,
         86,
-        87,
-        87,
+        84,
+        93,
+        126,
+        158,
+        157,
+        147,
+        151,
+        147,
+        141,
+        157,
+        162,
+        155,
+        110,
+        159,
         89,
-        86,
-        91,
-        99,
-        103,
-        112,
-        106,
-        105,
-        107,
-        107,
-        109,
-        110,
-        114,
-        113,
-        110,
-        107,
-        104,
-        97,
-        96,
-        91,
-        96
+        89,
+        84,
+        80,
+        61
       ],
       "cheapest_window": {
-        "start_hour": 0,
-        "end_hour": 3,
-        "avg_spot_ore": 87
+        "start_hour": 21,
+        "end_hour": 24,
+        "avg_spot_ore": 75
       },
       "priciest_window": {
         "start_hour": 14,
         "end_hour": 17,
-        "avg_spot_ore": 112
+        "avg_spot_ore": 158
       },
-      "current_month_avg_spot_ore": 78,
-      "annual_avg_spot_ore": 49,
+      "current_month_avg_spot_ore": 82,
+      "annual_avg_spot_ore": 51,
       "monthly": [
         {
           "month": "2026-01",
@@ -92,52 +92,52 @@
         },
         {
           "month": "2026-12",
-          "avg_spot_ore": 78
+          "avg_spot_ore": 82
         }
       ]
     },
     "SE2": {
-      "avg_spot_ore": 106,
-      "min_spot_ore": 83,
-      "max_spot_ore": 129,
+      "avg_spot_ore": 127,
+      "min_spot_ore": 59,
+      "max_spot_ore": 187,
       "hourly_spot_ore": [
-        100,
-        101,
-        101,
-        103,
+        95,
         99,
+        100,
+        95,
+        98,
+        95,
         106,
-        115,
-        116,
-        126,
-        105,
-        102,
-        105,
-        105,
-        106,
-        108,
-        112,
-        112,
-        108,
-        108,
-        102,
-        97,
-        97,
-        94,
-        109
+        138,
+        159,
+        166,
+        166,
+        169,
+        165,
+        156,
+        169,
+        170,
+        167,
+        123,
+        160,
+        100,
+        100,
+        96,
+        90,
+        67
       ],
       "cheapest_window": {
-        "start_hour": 20,
-        "end_hour": 23,
-        "avg_spot_ore": 96
+        "start_hour": 21,
+        "end_hour": 24,
+        "avg_spot_ore": 84
       },
       "priciest_window": {
-        "start_hour": 6,
-        "end_hour": 9,
-        "avg_spot_ore": 119
+        "start_hour": 14,
+        "end_hour": 17,
+        "avg_spot_ore": 169
       },
-      "current_month_avg_spot_ore": 86,
-      "annual_avg_spot_ore": 52,
+      "current_month_avg_spot_ore": 91,
+      "annual_avg_spot_ore": 54,
       "monthly": [
         {
           "month": "2026-01",
@@ -185,52 +185,52 @@
         },
         {
           "month": "2026-12",
-          "avg_spot_ore": 86
+          "avg_spot_ore": 91
         }
       ]
     },
     "SE3": {
-      "avg_spot_ore": 170,
-      "min_spot_ore": 130,
-      "max_spot_ore": 209,
+      "avg_spot_ore": 169,
+      "min_spot_ore": 123,
+      "max_spot_ore": 224,
       "hourly_spot_ore": [
-        148,
-        147,
-        145,
-        145,
-        143,
-        149,
-        167,
-        176,
-        189,
+        134,
+        136,
+        136,
+        136,
+        137,
+        138,
+        152,
         177,
-        195,
+        194,
         191,
+        185,
         184,
-        192,
-        187,
-        189,
-        189,
-        187,
-        189,
-        180,
-        165,
-        154,
-        143,
-        150
+        182,
+        182,
+        193,
+        201,
+        201,
+        199,
+        205,
+        182,
+        169,
+        160,
+        153,
+        132
       ],
       "cheapest_window": {
-        "start_hour": 2,
-        "end_hour": 5,
-        "avg_spot_ore": 144
+        "start_hour": 0,
+        "end_hour": 3,
+        "avg_spot_ore": 135
       },
       "priciest_window": {
-        "start_hour": 10,
-        "end_hour": 13,
-        "avg_spot_ore": 190
+        "start_hour": 16,
+        "end_hour": 19,
+        "avg_spot_ore": 202
       },
-      "current_month_avg_spot_ore": 152,
-      "annual_avg_spot_ore": 91,
+      "current_month_avg_spot_ore": 154,
+      "annual_avg_spot_ore": 93,
       "monthly": [
         {
           "month": "2026-01",
@@ -278,52 +278,52 @@
         },
         {
           "month": "2026-12",
-          "avg_spot_ore": 152
+          "avg_spot_ore": 154
         }
       ]
     },
     "SE4": {
-      "avg_spot_ore": 217,
-      "min_spot_ore": 162,
-      "max_spot_ore": 256,
+      "avg_spot_ore": 201,
+      "min_spot_ore": 161,
+      "max_spot_ore": 245,
       "hourly_spot_ore": [
-        184,
-        180,
-        177,
-        176,
-        175,
-        183,
-        209,
-        226,
-        241,
-        233,
-        241,
+        164,
+        164,
+        164,
+        166,
+        167,
+        172,
+        188,
+        208,
+        221,
+        212,
+        199,
+        194,
+        195,
+        204,
+        212,
+        227,
+        229,
+        236,
         238,
-        232,
-        248,
-        249,
-        250,
-        249,
-        248,
-        248,
-        241,
-        220,
-        198,
-        179,
-        182
+        236,
+        226,
+        211,
+        202,
+        183
       ],
       "cheapest_window": {
-        "start_hour": 2,
-        "end_hour": 5,
-        "avg_spot_ore": 176
+        "start_hour": 0,
+        "end_hour": 3,
+        "avg_spot_ore": 164
       },
       "priciest_window": {
-        "start_hour": 14,
-        "end_hour": 17,
-        "avg_spot_ore": 249
+        "start_hour": 17,
+        "end_hour": 20,
+        "avg_spot_ore": 237
       },
-      "current_month_avg_spot_ore": 198,
-      "annual_avg_spot_ore": 123,
+      "current_month_avg_spot_ore": 199,
+      "annual_avg_spot_ore": 125,
       "monthly": [
         {
           "month": "2026-01",
@@ -371,7 +371,7 @@
         },
         {
           "month": "2026-12",
-          "avg_spot_ore": 198
+          "avg_spot_ore": 199
         }
       ]
     }
